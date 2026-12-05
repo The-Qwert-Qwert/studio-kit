@@ -110,7 +110,7 @@ as a broom propped against the door, not as a sentence.
 
 ## Episode engine
 
-45–60 s, one rule tested, one prop, one turn. Never a jumpscare as the payoff —
+30 s target (band 25–40 s, hard cap 45 s per D4), one rule tested, one prop, one turn. Never a jumpscare as the payoff —
 **the payoff is recognition**: the audience realises whose object that was.
 
 Each episode's narration is **6–10 short lines** (roughly 60–90 words of Bahasa) plus
@@ -168,7 +168,7 @@ someone's faith. Anything that reads as mocking a real belief gets cut, no discu
 
 | | |
 | --- | --- |
-| Format | vertical 1080×1920, 45–60 s per episode |
+| Format | vertical 1080×1920 at 24 fps (D3), 30 s per episode, band 25–40 s (D4) |
 | Language | Bahasa Indonesia narration, one voice, burned-in subtitles (most of the feed is muted) |
 | Words spoken | 6–10 narrator lines + one closing line per episode; no dialogue of any kind |
 | Cadence | 2 per week, same slot, so the rules accumulate in the audience's head |
@@ -205,8 +205,8 @@ of "and then you realise…", it does not get built.
    and no timing is real. Note: the scaffold's `Character.tsx` takes a `mouthOpen`
    envelope for lip-sync, which this format will never use — remove it deliberately or
    leave it documented as unused, but not as a hint that someone should wire it.
-3. **Runtime** — 45 or 60 s. It decides the shot count and therefore the build cost of
-   every episode; pick one before ep01 is shot-listed.
+3. **Runtime** — closed by D4: 30 s target, band 25–40 s. Only the per-episode value
+   inside that band is open, and it is decided by the script's measured voice-over.
 4. **Set ownership** — who builds the five sets, and who signs them.
 5. **Whether this is the pitch** — one line of response is enough: which of the three
    sample episodes would you make first, and what would you cut from it?

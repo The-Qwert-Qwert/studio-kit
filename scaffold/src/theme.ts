@@ -4,9 +4,17 @@
 export const VIDEO = {
   width: 1080,
   height: 1920,
-  fps: 30,
-  // 15-second vertical slice. An episode's length comes from the signed shot list.
-  durationInFrames: 450,
+  fps: 24, // D3. Every frame count in this repo is seconds * 24.
+  // 15-second vertical slice (360 frames). An episode's length comes from the shot list.
+  durationInFrames: 360,
+} as const;
+
+// D4. The duration policy, so no component or document invents its own number.
+export const EPISODE = {
+  targetSeconds: 30,
+  minSeconds: 25,
+  maxSeconds: 40,
+  hardCapSeconds: 45,
 } as const;
 
 // Three tones plus one accent. Every light has a visible source.

@@ -72,7 +72,7 @@ From the repo root — no dependencies here, the renderer's live in `scaffold/`:
 npm run verify      # env check + banned names + shot list + typecheck
 npm run setup       # install the scaffold (~1 min, first time only)
 npm run still       # one frame, the fastest proof the pipeline works
-npm run render      # the 15 s vertical slice
+npm run render      # the 15 s vertical slice (360 frames at 24 fps)
 npm run studio      # live preview while you work
 npm run gpu:check   # is Chrome using the right GPU?
 npm run gpu:prove   # 30-frame hardware-encode test before a full render
@@ -95,7 +95,7 @@ npm run render:sw   # software encode (the safe fallback)
 
 1. Fill `BRIEF.md` with the niche, the language, the runtime and the cadence.
 2. Write `PLAN.md` from `prompts/producer.md`.
-3. Script one 45-second episode with `prompts/scriptwriter.md`; freeze it.
+3. Script one 30-second episode with `prompts/scriptwriter.md`; freeze it.
 4. Generate the voice-over once per line and measure the durations.
 5. Pick the voice from `shared/tts-options.md`, lock it, then measure it. Shot-list it
    with `prompts/director.md`; sign it; check it with `tools/check-shotlist.py`.

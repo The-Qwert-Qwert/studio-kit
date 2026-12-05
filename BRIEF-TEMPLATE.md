@@ -13,7 +13,7 @@ Everything not locked is still a question, and belongs in "Open questions".
 | Niche | `<NICHE>` — who this is for, in one line |
 | Audience | age, language, the moment they watch it (commute, night, queue) |
 | Language | on-screen, subtitles, VO |
-| Format | vertical 1080×1920, <length> s per episode |
+| Format | vertical 1080×1920 at 24 fps, 30 s target (band 25–40, cap 45 — D3, D4) |
 | Cadence | <n> posts per week |
 | Platform + account | TikTok, which account, personal or business |
 | Cast | names, one line each, and each one's flaw |

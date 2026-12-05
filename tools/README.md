@@ -5,7 +5,7 @@ only — nothing to install. The TTS one needs an API key in the environment.
 
 | Script | Rule it enforces | Run |
 | --- | --- | --- |
-| `tts.py` | one line = one request; existing audio is never re-performed | `GEMINI_API_KEY=... python3 tools/tts.py --script projects/ep01/script.json --out projects/ep01/audio --target-sec 45` |
+| `tts.py` | one line = one request; existing audio is never re-performed | `GEMINI_API_KEY=... python3 tools/tts.py --script projects/ep01/script.json --out projects/ep01/audio --target-sec 30` |
 | `vo-status.py` | a manifest built across several days still describes the whole episode | `python3 tools/vo-status.py --script projects/ep01/script.json --audio projects/ep01/audio` |
 | `check-names.py` | a banned name fails the build instead of shipping | `python3 tools/check-names.py` (`--list` to see the list) |
 

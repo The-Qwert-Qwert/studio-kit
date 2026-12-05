@@ -40,3 +40,59 @@ timing by construction.
 
 **Still open.** Which voice. See `shared/tts-options.md` for the verified options and
 their language coverage. Until it is chosen, no VO is generated.
+
+---
+
+## D3 · 2026-12-06 · owner · the frame rate is 24 fps, everywhere
+
+**Decision.** Every composition renders at **24 fps**. It is a single number in
+`scaffold/src/theme.ts` (`VIDEO.fps`), and no component may hardcode a frame rate.
+
+**Why.** 24 is the rate the audience reads as "film" rather than "phone video", which is
+the register this series wants; it is a third fewer frames to render and encode than 30
+for identical duration, which matters for a two-person cadence; and a 30 s episode at
+24 fps is 720 frames — a number small enough to keep in your head when shot-listing.
+
+**What this changes.** Frame counts everywhere are now `seconds × 24`:
+a 15 s slice is 360 frames, 30 s is 720, 45 s is 1080. Any document that states a frame
+count at 30 fps is wrong and must be recomputed, not rounded.
+
+**Overrides.** `scaffold/src/theme.ts` (`fps: 30` → `24`), the slice shot breakdown
+(450 frames → 360), the reach interpolation in `Character.tsx` (frame 30–54 → 24–43) and
+the verification line in `REQUIRED.md` that recorded a 30 fps output.
+
+---
+
+## D4 · 2026-12-06 · owner · an episode is 30 s, band 25–40 s, hard cap 45 s
+
+**Decision.** Target runtime is **30 s** per episode. Anything from 25 to 40 s is inside
+the band and needs no permission; above 40 s needs a reason in the episode brief, and
+45 s is a hard ceiling. Duration is still carried per episode (`targetDurationSec` in the
+brief and the shot list), never assumed.
+
+**Why 30, and on what evidence.** Published social benchmarks disagree with each other
+and none of them is about Indonesian horror fiction, so this is a judgement with the
+cards on the table:
+
+- Metricool's TikTok length guide (2025) argues completion rate is the metric that
+  decides distribution — "a 100% completion rate on a 15-second video is easier to
+  achieve, and therefore often performs better than a 20% completion rate on a
+  60-minute video" — and still treats "up to 60 seconds" as the form that is "highly
+  effective for trends and immediate engagement".
+- Buffer's TikTok statistics study (published 30 Jul 2025, their own platform data) finds
+  videos of **3–10 minutes** now outperform ultra-short ones on engagement and watch
+  time. That is about their scheduling users' content — brands, tutorials, talking heads —
+  and it does not transfer to a 30-second horror turn.
+- Our own content sets the floor: 6–10 narrator lines at a natural narration pace is
+  roughly 24–36 s of speech, before two silences of 1–2 s. **Under 25 s the script is
+  being cut to fit the clock, which is the wrong way round.**
+
+So 30 s is where the story finishes naturally and completion is still realistic. It is
+also the cheapest episode to make twice a week.
+
+**What would overturn it.** If retention at 30 s is strong across four episodes, the test
+is 45 s on the same series — one variable, not a new format. If completion at 30 s is
+poor, the fix is the hook and the turn, not a shorter video.
+
+**Overrides.** Any statement in `PITCH.md`, `SERIES.md` or `BRIEF-TEMPLATE.md` that a
+45–60 s episode is the standard; the `--runtime 45` examples in the tool docs become 30.

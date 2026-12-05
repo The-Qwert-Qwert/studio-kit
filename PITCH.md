@@ -12,8 +12,8 @@ and channel name inherit it.
 
 ## One paragraph
 
-**TQQ Studio** makes Indonesian horror for the vertical feed: **portrait 1080×1920, 45–60
-seconds, monochrome figures in a coloured world**, TikTok first. Two people, two posts a
+**TQQ Studio** makes Indonesian horror for the vertical feed: **portrait 1080×1920 at 24
+fps, 30-second episodes, monochrome figures in a coloured world**, TikTok first. Two people, two posts a
 week, and every frame generated from code — so the cost per finished second is low enough
 that the cadence survives, and every episode can be re-rendered rather than rebuilt.
 
@@ -23,8 +23,8 @@ The constraint is the look. The look is the brand.
 
 ## The niche, in one sentence
 
-**Indonesian-language horror told with faceless monochrome figures, in 45–60 second
-portrait episodes built as a rule-bound series — TikTok first, and produced as code so two
+**Indonesian-language horror told with faceless monochrome figures, in 30-second portrait
+episodes built as a rule-bound series — TikTok first, and produced as code so two
 people can hold a twice-weekly cadence.**
 
 Four axes; the niche is the intersection, not any one of them:
@@ -33,7 +33,7 @@ Four axes; the niche is the intersection, not any one of them:
 | --- | --- |
 | Language + culture | Bahasa Indonesia, kampung and kos, real taboos — not translated Western horror |
 | Visual language | monochrome figures, coloured world, one visible light source per frame |
-| Format | **portrait 1080×1920, 45–60 s, TikTok first**, 2 posts a week |
+| Format | **portrait 1080×1920 at 24 fps, 30 s (band 25–40), TikTok first**, 2 posts a week |
 | Production | Remotion + SVG: every frame re-renderable from source, no drawing, no actors |
 
 **A series, not a feed of one-offs.** Every episode tests one rule, and the rules
@@ -94,17 +94,17 @@ worth measuring properly, because it is the closest thing to a direct comparable
 
 | | |
 | --- | --- |
-| Frame | portrait 1080×1920, subjects inside measured safe zones |
-| Length | 45–60 s per episode; runtime is a per-episode value in the brief, not a global constant |
+| Frame | portrait 1080×1920 at **24 fps** (D3) — a 30 s episode is 720 frames; subjects inside measured safe zones |
+| Length | 30 s target, band 25–40 s, hard cap 45 s (D4); the exact value per episode lives in the brief |
 | Surfaces | **TikTok first.** Same master to Reels and Shorts afterwards if it earns it |
 | Cadence | 2 per week, same slots, so the rules accumulate |
 | Words | zero dialogue; 6–10 narrator lines plus one closing line per episode |
 | Second format | a 16:9 cut is **not** planned. If a second platform ever needs one, it is a re-render from the same source, decided then, not built now |
 
-This matches the kit as it stands: the scaffold is portrait with measured safe zones, and
-runtime is deliberately left to the brief — `BRIEF-TEMPLATE.md` says `<length> s`, the
-episode template says `<n>` s, and only the 15-second slice is hard-coded. So the pitch
-does not fight the pipeline; the pipeline is already this shape.
+This matches the kit as it stands after D3 and D4: the scaffold is portrait with measured
+safe zones at 24 fps, `VIDEO.durationInFrames` holds only the 15 s slice (360 frames), and
+`EPISODE` in `scaffold/src/theme.ts` carries the 30 s target, band and cap. A component or
+a document that states its own duration is a bug, not a preference.
 
 ---
 
@@ -151,7 +151,8 @@ no verified TikTok benchmark for this category and will not quote one as if I di
 
 ## What is open, and who closes it
 
-1. **45 or 60 seconds** — one number, before ep01 is shot-listed. It sets the shot count.
+1. **The per-episode runtime inside the band** — 25, 30 or 40 s, decided by the measured
+   voice-over, not before it.
 2. **The look decision** — monochrome cast, coloured world, one light source per frame.
    It contradicts `BRIEF-TEMPLATE.md`'s "three tones plus one accent", so it becomes D3 in
    `DECISIONS.md` before anyone blocks a frame.

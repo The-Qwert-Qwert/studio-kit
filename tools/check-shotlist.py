@@ -6,7 +6,7 @@ that no subtitle crosses a cut, that shots are long enough to read, and that the
 director actually signed. Standard library only.
 
     python3 tools/check-shotlist.py projects/_template/shotlist.json
-    python3 tools/check-shotlist.py shotlist.json --runtime 45 --allow-unsigned
+    python3 tools/check-shotlist.py shotlist.json --runtime 30 --allow-unsigned
 
 Exit code 1 on a failure, so it can gate a render.
 """
