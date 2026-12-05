@@ -22,9 +22,10 @@ coverage/
 *.tsbuildinfo
 
 # ── renders: disposable and reproducible, kept out of history ──────────────
-projects/*/out/
+out/
+scaffold/out/
 projects/*/stills/
-!projects/*/out/.gitkeep
+!**/out/.gitkeep
 
 # ── voice config: COMMITTED on purpose ─────────────────────────────────────
 # tools/voice.config.json carries the locked voice and its lock date, which is
@@ -51,3 +52,4 @@ desktop.ini
 .idea/
 .vscode/
 *.log
+!scaffold/out/.gitkeep
