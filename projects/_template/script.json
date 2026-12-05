@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "series": "<SERIES>",
+  "chapter": "ch01",
+  "language": "<LANGUAGE>",
+  "character": "<main character>",
+  "targetDurationSec": 15,
+  "episodes": [
+    {
+      "id": "ep01",
+      "lines": [
+        { "id": "L01", "speaker": "narrator", "text": "<the line>", "in": 5.4, "dur": 5.0, "set": "<set-id>" }
+      ]
+    }
+  ]
+}

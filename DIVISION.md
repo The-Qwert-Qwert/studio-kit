@@ -98,9 +98,12 @@ in CI — an invalid shot list must fail before a render starts.
     shotlist.schema.json the shot list contract
     style-guide.md     director's house style, accumulates
     tech-notes.md      animator's pipeline notes
-    blocked-names.txt  names that must never appear (checked by a script)
+  scaffold/            runnable 2D Remotion pipeline (layers, character kit, slice)
+  prompts/             one prompt per role, for whatever AI chat the other side uses
   tools/
     tts.py             one line = one request, skips existing audio
     vo-status.py       what audio exists, what is missing
     check-names.py     fails the build on a banned name
+    check-shotlist.py  rejects a shot list whose numbers don't add up
+    blocked-names.txt  names that must never appear (checked by check-names.py)
 ```

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/shotlist.schema.json",
+  "title": "Studio Shotlist (2D)",
+  "description": "The timing contract between the Director (author) and the Animator (consumer). A shot is a time window over an ordered layer stack, never a 3D camera rig. The director signs this file; the animator does not start before the signature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "series", "episode", "fps", "width", "height", "runtimeSec", "shots"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "series": { "type": "string", "minLength": 1 },
+    "chapter": { "type": "string", "pattern": "^ch[0-9]{2}$" },
+    "episode": { "type": "string", "pattern": "^(ep[0-9]{2}|slice)$" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 60 },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "runtimeSec": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Total runtime. Must equal the sum of shot durations; the checker fails otherwise."
+    },
+    "signedBy": {
+      "type": ["string", "null"],
+      "description": "Director's sign-off. null means unsigned, and the animator must not start."
+    },
+    "signedOn": { "type": ["string", "null"] },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "in", "dur", "framing", "layers", "intent"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^S[0-9]{2}$" },
+          "in": { "type": "number", "minimum": 0, "description": "Start time in seconds, MM:SS.mmm in prose." },
+          "dur": { "type": "number", "minimum": 1.5, "description": "Below 1.5 s a 2D cut reads as a flash, not a shot." },
+          "framing": { "enum": ["wide", "medium", "close", "insert"] },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Back to front. Layer ids from shared/style-guide.md."
+          },
+          "action": { "type": ["string", "null"], "description": "Must exist in the animator's action library." },
+          "expression": { "type": ["string", "null"] },
+          "accentProp": { "type": ["string", "null"], "description": "One per shot at most, and it must clear the platform UI." },
+          "subtitle": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["in", "out"],
+            "properties": {
+              "in": { "type": "number", "minimum": 0 },
+              "out": { "type": "number", "minimum": 0 }
+            },
+            "description": "Absolute seconds. Must sit inside its own shot; a subtitle never crosses a cut."
+          },
+          "lineId": { "type": ["string", "null"], "description": "Script line this shot carries, e.g. L02." },
+          "intent": { "type": "string", "minLength": 1, "description": "The story job of the shot. If it cannot be named, cut the shot." }
+        }
+      }
+    }
+  }
+}

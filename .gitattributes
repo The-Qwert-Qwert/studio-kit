@@ -1,0 +1,22 @@
+# Normalise line endings so a Windows partner and a Linux build see the same files.
+* text=auto eol=lf
+
+*.md    text eol=lf
+*.json  text eol=lf
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.yml   text eol=lf
+
+# Never diff or convert these.
+*.mp4   binary
+*.png   binary
+*.jpg   binary
+*.wav   binary
+*.mp3   binary
+*.pdf   binary
+
+# JSON is the contract: no one-line reformatting in a diff.
+*.json  -diff
+package-lock.json linguist-generated=true

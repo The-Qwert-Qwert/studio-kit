@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "series": "<SERIES>",
+  "episode": "slice",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "runtimeSec": 15,
+  "signedBy": null,
+  "signedOn": null,
+  "shots": [
+    { "id": "S01", "in": 0,   "dur": 5, "framing": "wide",   "layers": ["bg-room", "desk", "character"], "action": "idle", "expression": "flat", "accentProp": null, "subtitle": null, "lineId": null, "intent": "place the room and the person before anything is said" },
+    { "id": "S02", "in": 5,   "dur": 6, "framing": "medium", "layers": ["bg-room", "desk", "character", "mug"], "action": "reach", "expression": "focused", "accentProp": "mug", "subtitle": { "in": 5.4, "out": 10.4 }, "lineId": "L01", "intent": "the want: the hand moves before the decision is made" },
+    { "id": "S03", "in": 11,  "dur": 4, "framing": "close",  "layers": ["bg-room", "character"], "action": "look", "expression": "held", "accentProp": null, "subtitle": null, "lineId": null, "intent": "the turn lands with no words on top of it" }
+  ]
+}

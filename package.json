@@ -11,7 +11,8 @@
     "render": "npm --prefix scaffold run render",
     "studio": "npm --prefix scaffold run studio",
     "typecheck": "npm --prefix scaffold run typecheck",
-    "verify": "npm run check-env && npm run check-names && npm run typecheck"
+    "verify": "npm run check-env && npm run check-names && npm run check-shotlist && npm run typecheck",
+    "check-shotlist": "python3 tools/check-shotlist.py projects/_template/shotlist.json --allow-unsigned"
   },
   "engines": {
     "node": ">=20"

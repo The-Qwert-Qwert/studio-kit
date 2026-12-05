@@ -10,6 +10,13 @@ versioned, no hand-edited timeline. Four roles (Producer, Scriptwriter, Director
 Animator) work in one channel, and every stage hands over a file the next role can
 check.
 
+## Start here, in three minutes
+
+1. Run `npm run verify` — it tells you whether this machine can build at all.
+2. Read `DIVISION.md` — roles, pipeline, the eight rules. That is the system.
+3. Read `COLLAB.md` — how work crosses between two people who don't share a tool.
+4. Only then open `BRIEF-TEMPLATE.md` and fill it. Nothing renders before it's locked.
+
 ## Read in this order
 
 | File | What it gives you |
@@ -21,7 +28,9 @@ check.
 | `HANDOVER.md` | What to send him, and the one paragraph to send with it |
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |
 | `prompts/` | One prompt per stage, for whatever AI chat the other side uses |
-| `shared/script.schema.json` | The script contract, the one file worth enforcing |
+| `shared/script.schema.json` | The script contract |
+| `shared/shotlist.schema.json` | The 2D shot list contract: a time window over a layer stack |
+| `projects/_template/` | An empty episode with the right shape: brief, script, script.json, shotlist.json |
 | `scaffold/` | A runnable 2D Remotion pipeline: layers, character kit, shot stack, verified render |
 | `tools/` | `tts.py`, `vo-status.py`, `check-names.py` — the rules, made executable |
 | `.gitignore` | Renders ignored, voice-over committed on purpose, secrets out |
@@ -60,10 +69,13 @@ check.
 
 ## What this kit does not contain
 
-- No 2D pipeline code. Our renderer is 3D; the 2D scaffold has to be built once,
-  with the same rules. Budget one vertical-slice test for it.
-- No art, no voice, no music licence — music is still unresolved in the original.
+- No art, no cast, no voice, no music licence. Music stays an open question until
+  it is licensed — that is a decision, not a missing file.
+- No episode. `projects/_template/` is an empty shell with the right shape; the
+  first real script is the first piece of work.
 - No channel history. The channel starts empty, on purpose.
+- No licence. It is a private repo, so all rights are reserved by default; say who
+  owns the output before you both assume something.
 
 ## One entry point
 
