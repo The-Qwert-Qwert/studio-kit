@@ -1,8 +1,12 @@
 # studio — short-form animation division
 
 Goal: a **2D short-form series for TikTok, generated with code**. Every frame comes
-from source (Remotion + SVG/canvas, or a 2D sprite pipeline), lives in git, and can
-be re-rendered from source. No manual timeline editing as the source of truth.
+from source (Remotion + SVG/canvas layers), lives in git, and can be re-rendered from
+source. No manual timeline editing as the source of truth.
+
+**Technique is locked to 2D** (see `DECISIONS.md` D1). three.js, React Three Fiber,
+3D rigs and camera rigs are out of scope: a shot is a time window over an ordered
+layer stack, and that is the only shot contract this project accepts.
 
 Series name: **<SERIES>** · Niche: **<NICHE>** · Language: **<LANGUAGE>**
 
@@ -82,9 +86,9 @@ job of the shot). One schema file, and a checker that fails before a render star
 <SERIES>/
   DIVISION.md          this brief (roles, rules)
   BRIEF.md             locked series decisions — source of truth
-  DECISIONS.md         every change that overrides BRIEF or a role doc
-  PLAN.md              order of work from here to the first post
-  REQUIREMENTS.md      platform, format, monetisation constraints
+  DECISIONS.md         every change that overrides BRIEF or a role doc (exists)
+  PLAN.md              order of work from here to the first post (producer, stage 1)
+  REQUIREMENTS.md      platform, format, monetisation constraints (producer, stage 1)
   projects/<slug>/     one folder per episode or chapter
     brief.md           producer
     script.md|json     scriptwriter, validated against shared/script.schema.json
@@ -93,10 +97,11 @@ job of the shot). One schema file, and a checker that fails before a render star
     audio/             committed VO, never regenerated silently
     out/               renders, versioned (slice-v1 … slice-vN)
   shared/
-    script.schema.json the script contract
-    shotlist.schema.json the shot list contract
-    style-guide.md     director's house style, accumulates
-    tech-notes.md      animator's pipeline notes
+    script.schema.json   the script contract (exists)
+    shotlist.schema.json the shot list contract (exists)
+    tech-notes.md        verified render facts: hardware encoding, GPU checks (exists)
+    tts-options.md       verified voice options, licences and language coverage (exists)
+    style-guide.md       director's house style, accumulates from stage 2
   scaffold/            runnable 2D Remotion pipeline (layers, character kit, slice)
   prompts/             one prompt per role, for whatever AI chat the other side uses
   tools/

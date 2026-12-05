@@ -2,12 +2,16 @@
   "name": "studio-scaffold",
   "version": "1.0.0",
   "private": true,
-  "description": "Minimal 2D vertical Remotion scaffold for the studio kit — layers, a character kit, one signed-shot slice.",
+  "description": "Minimal 2D vertical Remotion scaffold for the studio kit \u2014 layers, a character kit, one signed-shot slice.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts Slice out/still.png --frame=45",
     "render": "remotion render src/index.ts Slice out/slice.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:gpu": "remotion render src/index.ts Slice out/slice-gpu.mp4 --hardware-acceleration=if-possible --video-bitrate=8M",
+    "render:sw": "remotion render src/index.ts Slice out/slice-sw.mp4 --hardware-acceleration=disable",
+    "gpu:check": "remotion gpu --gl=angle",
+    "gpu:prove": "remotion render src/index.ts Slice out/gpu-probe.mp4 --hardware-acceleration=if-possible --video-bitrate=8M --frames=0-30"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

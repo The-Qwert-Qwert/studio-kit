@@ -39,6 +39,11 @@ No git client, no command line: every host has upload-and-commit in the browser.
 | Linux only | glibc 2.35+ | Remotion's stated floor; older distros and Alpine are unsupported |
 | macOS only | macOS 15 (Sequoia)+ | Remotion's stated floor |
 
+A GPU is **optional**: software encoding works and produces the same frames. A GPU
+only helps if its encoder initialises — see `shared/tech-notes.md` for how to prove
+that in 30 frames, and for the failure it produces when the encoder is listed but the
+device is not usable.
+
 **ffmpeg** is optional: Remotion renders without it. Install it for audio inspection,
 loudness checks and trimming a scratch take.
 

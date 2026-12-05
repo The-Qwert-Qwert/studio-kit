@@ -19,6 +19,7 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 | File | What it gives you |
 | --- | --- |
 | `DIVISION.md` | Roles, pipeline, house rules, folder map — the system |
+| `DECISIONS.md` | Decisions that override a document, starting with the 2D lock |
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |
 | `CHANNEL.md` | Channel name and the instructions that make agents follow the gates |
 | `COLLAB.md` | How two people work on one series without sharing a tool, and the splits |
@@ -27,6 +28,8 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 | `prompts/` | One prompt per role: producer, scriptwriter, director, reviewer |
 | `shared/script.schema.json` | The script contract |
 | `shared/shotlist.schema.json` | The shot list contract: a time window over a layer stack |
+| `shared/tech-notes.md` | Verified render facts: hardware encoding, GPU checks, and the failure it produces |
+| `shared/tts-options.md` | Verified voice options: licences, language coverage, why one voice |
 | `projects/_template/` | An empty episode with the right shape: brief, script, script.json, shotlist.json |
 | `scaffold/` | A runnable 2D Remotion pipeline: layers, character kit, shot stack, verified render |
 | `tools/` | `tts.py`, `vo-status.py`, `check-names.py`, `check-shotlist.py`, `check-env.sh` |
@@ -71,6 +74,9 @@ npm run setup       # install the scaffold (~1 min, first time only)
 npm run still       # one frame, the fastest proof the pipeline works
 npm run render      # the 15 s vertical slice
 npm run studio      # live preview while you work
+npm run gpu:check   # is Chrome using the right GPU?
+npm run gpu:prove   # 30-frame hardware-encode test before a full render
+npm run render:sw   # software encode (the safe fallback)
 ```
 
 `tools/vo-status.py` stays a direct call, because it needs a project path:
@@ -91,7 +97,7 @@ npm run studio      # live preview while you work
 2. Write `PLAN.md` from `prompts/producer.md`.
 3. Script one 45-second episode with `prompts/scriptwriter.md`; freeze it.
 4. Generate the voice-over once per line and measure the durations.
-5. Shot-list it with `prompts/director.md`; sign it; check it with
-   `tools/check-shotlist.py`.
+5. Pick the voice from `shared/tts-options.md`, lock it, then measure it. Shot-list it
+   with `prompts/director.md`; sign it; check it with `tools/check-shotlist.py`.
 6. Build a 15-second slice in the scaffold and review it still first, then in motion.
 7. Episode one begins only after the slice passes — on a real upload, for safe zones.
