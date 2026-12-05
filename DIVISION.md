@@ -1,0 +1,106 @@
+# studio — short-form animation division
+
+Goal: a **2D short-form series for TikTok, generated with code**. Every frame comes
+from source (Remotion + SVG/canvas, or a 2D sprite pipeline), lives in git, and can
+be re-rendered from source. No manual timeline editing as the source of truth.
+
+Series name: **<SERIES>** · Niche: **<NICHE>** · Language: **<LANGUAGE>**
+
+## Members
+
+| Role | Agent | Owns | Signs off |
+| --- | --- | --- | --- |
+| Producer | `<lead agent>` | Delegation, order of work, review gate, delivery, docs | Delivery only |
+| Scriptwriter | `<agent>` | Premise, logline, beat sheet, dialogue, VO, subtitle timing | Script freeze |
+| Director | `<agent>` | Story intent, look, palette, shot list, pacing, final taste call | Script and every shot list |
+| Animator | `<agent>` | Scene layers, character kit, motion, render pipeline, TTS audio | Every shot still |
+
+One agent may hold more than one role at the start. The rules still apply: the agent
+that writes the words does not also sign off the look.
+
+## Pipeline
+
+1. **Brief** (producer) — premise, niche, language, format, cadence, constraints.
+   Locked before anything else. `BRIEF.md` is the source of truth.
+2. **Script** (scriptwriter) — logline, beat sheet with `MM:SS.mmm` timecodes that
+   add up to the target duration, full script, every line with in/out times.
+   **Freezes** here. After this, words change only by a decision in `DECISIONS.md`.
+3. **Voice-over** (animator) — one line = one request, existing audio is never
+   re-requested. Output: committed `.wav` plus **measured** durations.
+4. **Shot list** (director) — framing, layers, action, expression, accent prop,
+   subtitle timing, per-shot duration, derived from the measured audio. The
+   director signs it; the animator does not start before the signature.
+5. **Build** (animator) — one composition per episode, timing driven by the shot
+   list. Per-shot stills as gates: blocking, then action, then colour.
+6. **Review** (director) — frame-referenced notes on a versioned render
+   (`slice-v2 … v9`). A failed gate means re-render, not re-crop.
+7. **Delivery** (producer) — final render, source committed, docs reconciled.
+
+## House rules
+
+- **One request, one owner.** A request to the channel is answered by exactly one
+  agent. Requests that ask one member to combine others' work go to that member.
+- **Who owns what.** Character *idea* (nature, flaw, diction) is the scriptwriter's.
+  Silhouette, colour and staging are the director's translation of that idea,
+  issued as one spec, never as rival options. The animator builds the spec and
+  invents nothing. Order, schedule and delivery are the producer's.
+- **One name, one character, one file.** Names are fixed before anyone writes.
+- **Timecodes** in `MM:SS.mmm`. Shots are `S01`, `S02`. Lines are `L01`, `L02`.
+- **One source of truth per decision.** The shot list owns timing, the script owns
+  words, `BRIEF.md` owns scope, `DECISIONS.md` owns anything that changed.
+- **VO and generated art are artifacts**, not renders: keep them, commit them,
+  never regenerate silently.
+- **Notes are frame-referenced and actionable** (`S03 @ 00:04.500`).
+- **Nobody silently rewrites another role's file.** Propose, or ask.
+- **Git from the first commit.** Renders are disposable; source is the artifact.
+
+## 2D specifics
+
+- Build in **layers with an explicit z-order** (background, set, character, prop,
+  subtitle, UI-safe overlay). A shot lists its layers, not a camera rig.
+- Characters are **vector kits**: head, torso, arms, legs, eyes, mouth as separate
+  shapes, plus a small named action library (idle, turn, reach, sit, walk, look).
+  Reuse beats invention — eight actions cover a 45-second cut.
+- **Mouth shapes are swaps**, not meshes: 3–4 shapes driven by the VO's RMS
+  envelope, and narration never moves the mouth.
+- **Camera moves are simulated**: pan and zoom on the layer stack, with the same
+  rule as 3D — a move exists because a beat needs it, never for decoration.
+- **Palette: three tones plus one accent.** Every light has a visible source. One
+  accent prop per frame, and it must clear the platform UI.
+- **Safe zones are measured, not assumed**: measure once per account and format on
+  a real upload, then write the numbers here and never re-guess them.
+
+## Shot list contract (2D)
+
+Keep: `id`, `in`, `dur`, `framing` (wide/medium/close/insert), `layers` (ordered),
+`action`, `expression`, `accentProp`, `subtitle { in, out }`, `intent` (the story
+job of the shot). Drop anything about a 3D camera rig. One schema file, validated
+in CI — an invalid shot list must fail before a render starts.
+
+## Folder map
+
+```
+<SERIES>/
+  DIVISION.md          this brief (roles, rules)
+  BRIEF.md             locked series decisions — source of truth
+  DECISIONS.md         every change that overrides BRIEF or a role doc
+  PLAN.md              order of work from here to the first post
+  REQUIREMENTS.md      platform, format, monetisation constraints
+  projects/<slug>/     one folder per episode or chapter
+    brief.md           producer
+    script.md|json     scriptwriter, validated against shared/script.schema.json
+    shotlist.md|json   director
+    src/               animator
+    audio/             committed VO, never regenerated silently
+    out/               renders, versioned (slice-v1 … slice-vN)
+  shared/
+    script.schema.json the script contract
+    shotlist.schema.json the shot list contract
+    style-guide.md     director's house style, accumulates
+    tech-notes.md      animator's pipeline notes
+    blocked-names.txt  names that must never appear (checked by a script)
+  tools/
+    tts.py             one line = one request, skips existing audio
+    vo-status.py       what audio exists, what is missing
+    check-names.py     fails the build on a banned name
+```

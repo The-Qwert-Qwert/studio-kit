@@ -1,0 +1,53 @@
+# ── secrets ────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+service-account*.json
+
+# ── node / render pipeline ─────────────────────────────────────────────────
+node_modules/
+.pnp.*
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.remotion/
+.turbo/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# ── renders: disposable and reproducible, kept out of history ──────────────
+projects/*/out/
+projects/*/stills/
+!projects/*/out/.gitkeep
+
+# ── voice config: COMMITTED on purpose ─────────────────────────────────────
+# tools/voice.config.json carries the locked voice and its lock date, which is
+# part of the record. It holds no secret; the API key lives in the environment.
+
+# ── audio: COMMITTED on purpose ────────────────────────────────────────────
+# Voice-over is an artifact, not a render — the API cannot reproduce a line.
+# Do not add projects/*/audio/ here. Only scratch takes are ignored.
+projects/*/audio/tmp/
+*.tmp.wav
+
+# ── python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ── os / editor ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+*.log
