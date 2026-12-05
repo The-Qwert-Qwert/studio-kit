@@ -16,6 +16,7 @@ check.
 | --- | --- |
 | `DIVISION.md` | Roles, pipeline, house rules, folder map — the system |
 | `CHANNEL.md` | What to name the channel and the instructions to paste into it |
+| `REQUIRED.md` | What to install (usually nothing) and what not to |
 | `COLLAB.md` | How two people work on one series without sharing a tool, and the splits |
 | `HANDOVER.md` | What to send him, and the one paragraph to send with it |
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |
