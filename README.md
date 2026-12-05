@@ -65,6 +65,22 @@ check.
 - No art, no voice, no music licence — music is still unresolved in the original.
 - No channel history. The channel starts empty, on purpose.
 
+## One entry point
+
+From the repo root — no dependencies to install here, the renderer's are in
+`scaffold/`:
+
+```bash
+npm run verify      # env check + banned names + typecheck
+npm run setup       # install the scaffold (~1 min, first time only)
+npm run still       # one frame, the fastest proof the pipeline works
+npm run render      # the 15 s vertical slice
+npm run studio      # live preview while you work
+```
+
+`tools/vo-status.py` stays a direct call, because it needs a project path:
+`python3 tools/vo-status.py --script projects/ep01/script.json --audio projects/ep01/audio`.
+
 ## What the other side needs
 
 Nothing installed. A folder to drop files in (zip, chat, Drive) or a git repo once

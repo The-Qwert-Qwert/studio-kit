@@ -1,0 +1,19 @@
+{
+  "name": "studio-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A code-rendered 2D short-form studio: the rules, the tools and a runnable scaffold. No dependencies here \u2014 the renderer's live in scaffold/.",
+  "scripts": {
+    "check-env": "bash tools/check-env.sh",
+    "check-names": "python3 tools/check-names.py",
+    "setup": "npm --prefix scaffold install",
+    "still": "npm --prefix scaffold run still",
+    "render": "npm --prefix scaffold run render",
+    "studio": "npm --prefix scaffold run studio",
+    "typecheck": "npm --prefix scaffold run typecheck",
+    "verify": "npm run check-env && npm run check-names && npm run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
