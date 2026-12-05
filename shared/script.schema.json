@@ -21,7 +21,7 @@
     "series": {
       "type": "string",
       "minLength": 1,
-      "description": "Series name, e.g. Anak Rantau"
+      "description": "Series name, e.g. \"Night Bus\""
     },
     "chapter": {
       "type": "string",
