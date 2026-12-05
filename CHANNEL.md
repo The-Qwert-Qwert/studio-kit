@@ -52,7 +52,7 @@ and is signed. If it is missing, say so in one line instead of starting.
 - **One stage in flight.** The next stage starts when the previous artefact exists,
   not when someone feels ready.
 - **The producer reconciles the docs at the end of each stage**, because stale
-  numbers are the normal failure — the original project had one duration stated
-  three different ways across five files.
+  numbers are the normal failure: one duration ends up stated three different ways
+  across five files unless someone owns the arithmetic.
 - **Approvals are cheap, rework is not.** Any approval step in the channel should
   sit before the expensive thing (render, publish, spend).

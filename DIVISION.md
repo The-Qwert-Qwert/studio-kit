@@ -63,8 +63,8 @@ that writes the words does not also sign off the look.
   Reuse beats invention — eight actions cover a 45-second cut.
 - **Mouth shapes are swaps**, not meshes: 3–4 shapes driven by the VO's RMS
   envelope, and narration never moves the mouth.
-- **Camera moves are simulated**: pan and zoom on the layer stack, with the same
-  rule as 3D — a move exists because a beat needs it, never for decoration.
+- **Camera moves are simulated**: pan and zoom on the layer stack, and only because
+  a beat needs it, never for decoration.
 - **Palette: three tones plus one accent.** Every light has a visible source. One
   accent prop per frame, and it must clear the platform UI.
 - **Safe zones are measured, not assumed**: measure once per account and format on
@@ -74,8 +74,7 @@ that writes the words does not also sign off the look.
 
 Keep: `id`, `in`, `dur`, `framing` (wide/medium/close/insert), `layers` (ordered),
 `action`, `expression`, `accentProp`, `subtitle { in, out }`, `intent` (the story
-job of the shot). Drop anything about a 3D camera rig. One schema file, validated
-in CI — an invalid shot list must fail before a render starts.
+job of the shot). One schema file, and a checker that fails before a render starts.
 
 ## Folder map
 
