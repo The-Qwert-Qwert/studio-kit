@@ -11,6 +11,7 @@ No OpenBot, no install, no account. Four files and one paragraph.
 | `COLLAB.md` | how work crosses between the two of you |
 | `prompts/<stage>.md` | so his AI produces a file your agents can accept |
 | `shared/script.schema.json` | only when he's writing the script |
+| `scaffold/` | only when he runs the build — a working 2D pipeline he can `npm install` today |
 
 ## The ask (paste with the files)
 

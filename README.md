@@ -22,6 +22,7 @@ check.
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |
 | `prompts/` | One prompt per stage, for whatever AI chat the other side uses |
 | `shared/script.schema.json` | The script contract, the one file worth enforcing |
+| `scaffold/` | A runnable 2D Remotion pipeline: layers, character kit, shot stack, verified render |
 | `tools/` | `tts.py`, `vo-status.py`, `check-names.py` — the rules, made executable |
 | `.gitignore` | Renders ignored, voice-over committed on purpose, secrets out |
 

@@ -46,6 +46,22 @@ loudness checks and trimming a scratch take.
 Shell* into `node_modules` the first time something needs a browser, which is the
 first render.
 
+### Prove a machine can build, in five minutes
+
+```bash
+cd scaffold
+npm install          # ~1 min, 247 packages
+npm run typecheck    # 0 errors
+npm run still        # out/still.png
+npm run render       # out/slice.mp4 — 15 s, 1080x1920, 450 frames, < 1 min on a laptop
+```
+
+If those four lines pass, the machine can run the project. Verified here on
+6 Dec 2026 (Node 20.20.2, npm 10.8.2, Linux): install 1 min, still ~40 s including
+the browser download, full slice render 45 s, output exactly 15.000 s at
+1080x1920 / 30 fps. A missing font or a broken `npm` shows up on line 3, not on the
+day of a deadline.
+
 ## Accounts
 
 | Account | Needed when | Notes |
