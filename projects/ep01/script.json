@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "series": "KAMPUNG KOSONG",
+  "chapter": "ch01",
+  "chapterTitle": "Kunci",
+  "language": "id",
+  "character": "Iyan",
+  "episodes": [
+    {
+      "episode": "ep01",
+      "title": "Kunci",
+      "targetDurationSec": 30,
+      "wordCount": 57,
+      "lines": [
+        {
+          "id": "L01",
+          "speaker": "narrator",
+          "text": "Iyan pulang malam untuk mengambil peninggalan almarhumah neneknya.",
+          "in": 0.8,
+          "dur": 3.0,
+          "set": "road"
+        },
+        {
+          "id": "L02",
+          "speaker": "narrator",
+          "text": "Yang bawa sapu menyandarkan sapunya melintang di pintu kamar belakang.",
+          "in": 5.0,
+          "dur": 2.8,
+          "set": "back_room"
+        },
+        {
+          "id": "L03",
+          "speaker": "narrator",
+          "text": "Ia tidak tahu arti sapu di pintu itu.",
+          "in": 11.5,
+          "dur": 2.5,
+          "set": "back_room"
+        },
+        {
+          "id": "L04",
+          "speaker": "narrator",
+          "text": "Kamar itu penuh barang warga.",
+          "in": 15.2,
+          "dur": 2.0,
+          "set": "back_room"
+        },
+        {
+          "id": "L05",
+          "speaker": "narrator",
+          "text": "Semuanya masih dipakai. Semuanya masih hangat.",
+          "in": 17.8,
+          "dur": 2.0,
+          "set": "back_room"
+        },
+        {
+          "id": "L06",
+          "speaker": "narrator",
+          "text": "Di dinding, di paku ketiga dari kiri, tergantung kuncinya sendiri.",
+          "in": 21.2,
+          "dur": 3.0,
+          "set": "back_room"
+        },
+        {
+          "id": "L07",
+          "speaker": "narrator",
+          "text": "Sudah berkarat.",
+          "in": 24.5,
+          "dur": 1.7,
+          "set": "back_room"
+        },
+        {
+          "id": "L08",
+          "speaker": "narrator",
+          "text": "Jangan jawab kalau dipanggil pakai barang, bukan nama.",
+          "in": 27.0,
+          "dur": 2.5,
+          "set": "back_room"
+        }
+      ]
+    }
+  ]
+}
