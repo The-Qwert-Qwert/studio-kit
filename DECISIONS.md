@@ -125,3 +125,47 @@ D3 is the frame rate; the look is D5. Corrected in both files, this entry is the
 **Still open.** The accent's actual hex values, and whether the cast keeps `theme.ts`'s
 existing paper fill or goes to a colder two-tone. That is the director's first spec, not a
 brief decision.
+
+---
+
+## D6 · 2026-12-06 · owner · the series is PG
+
+**Decision.** Every episode is rated **PG**, self-applied. No blood, no visible death, no
+mutilation, no sexual content, no lingering on a body. The horror is dread and recognition,
+which is what the format was already selling.
+
+**Why.** The owner set the audience at general rather than narrow, and a rule-bound
+Indonesian horror series that a family can watch in one room reaches a feed a 17+ cut
+cannot. It also protects the cultural guardrail twice over: nothing in the series may need
+shock to work.
+
+**Overrides.** Any beat, script line or shot that needs gore to land. `SERIES.md`'s sample
+episodes survive it unchanged — ep01's turn is a rusted key already on the wall, ep02's is a
+jerrycan held out, ep03's is a sandal getting closer. Nothing in the three needs a wound.
+
+**Relied on by.** Scriptwriter (`prompts/scriptwriter.md`), director (`prompts/director.md`),
+and the review gate: a `must` note can cite PG, and no one can overrule it with "it needs to
+be scarier".
+
+---
+
+## D7 · 2026-12-06 · owner · Bahasa only, Selasa and Jumat at 19.30 WIB, personal account
+
+**Decision.** Three publication settings, closed on this date:
+
+1. **Subtitles:** Bahasa Indonesia only, burned in. No English track, no bilingual captions.
+2. **Slot:** two posts a week, **Selasa and Jumat, 19.30 WIB**, same hours both days.
+3. **Account:** a **personal TikTok account we own and manage**. Handle still open (Q4).
+
+**Why.** One language is the niche, and a burned-in second language changes the reading
+speed of a 30-second cut. A fixed pair of evening slots is what makes "twice a week" a
+schedule rather than an intention, and Saturday stays free to read the numbers. The account
+starts personal because we own and manage it: no client, no agency, no transfer to reverse
+if the series stops.
+
+**What this changes.** `REQUIREMENTS.md` loses the commercial-sound-library option: a
+personal account cannot use it, so music is a licence we buy or nothing at all — which
+reinforces "no music for ep01". The safe-zone measurement still waits on the handle.
+
+**Overrides.** `BRIEF.md`'s open rows for language, cadence and account; `REQUIREMENTS.md`'s
+account row.

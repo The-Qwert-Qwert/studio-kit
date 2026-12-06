@@ -9,8 +9,8 @@ that is not verified here is marked open, not estimated.
 | --- | --- | --- |
 | Primary surface | TikTok (Indonesia) | `PITCH.md` |
 | Secondary surface | Reels and Shorts, same master, only after G4 | `PITCH.md` |
-| Account | open — handle, personal vs business (Q4) | `BRIEF.md` |
-| Sound library | depends on account type: commercial use needs a business account | must be confirmed on the account, not from memory |
+| Account | **personal account we own and manage** (D7); handle still open (Q4) | `BRIEF.md` |
+| Sound library | **not available**: commercial-use tracks need a business account. Music is a bought licence or absent | D7 |
 | Upload constraints | one master per post; no re-cut for a second surface before G4 | `PITCH.md` |
 
 ## Format
@@ -21,7 +21,9 @@ that is not verified here is marked open, not estimated.
 | Runtime | 30 s target, band 25–40 s, cap 45 s (D4); per-episode value from the episode brief |
 | Frames | 720 for 30 s, 600 for 25 s, 960 for 40 s — `seconds × 24`, never rounded |
 | Safe zones | placeholders in `scaffold/src/theme.ts` (`SAFE`) until measured on the real account |
-| Subtitles | burned in; language set open (Q2) |
+| Subtitles | Bahasa Indonesia only, burned in (D7) |
+| Rating | PG (D6): no blood, no visible death, no body lingered on |
+| Slot | Selasa and Jumat, 19.30 WIB (D7) |
 | Words | zero dialogue; 6–10 narrator lines + one closing line |
 | Codec | whatever the scaffold's render command produces; verified output so far: 15.000 s, 1080×1920, 24/1 fps, 360 frames |
 
@@ -31,7 +33,7 @@ that is not verified here is marked open, not estimated.
 | --- | --- |
 | Recurring cost | one narrator read per episode — the only performance cost in the format |
 | TTS quota | open (Q7); the provider's rate limit is already recorded in `tools/voice.config.template.json` |
-| Music | open (Q6); recommendation: none for ep01, room tone only |
+| Music | none for ep01 — room tone only (D7 removes the commercial-library route) |
 | Paid assets | none planned; five sets, six figures and one light source per frame are built once |
 | Monetisation | not planned and not estimated. No CPM/RPM claim is made anywhere in this repo, because none is verified |
 

@@ -14,10 +14,10 @@ Series name: **KAMPUNG KOSONG** · Niche: **Indonesian-language horror, faceless
 
 | Role | Agent | Owns | Signs off |
 | --- | --- | --- | --- |
-| Producer | `<lead agent>` | Delegation, order of work, review gate, delivery, docs | Delivery only |
-| Scriptwriter | `<agent>` | Premise, logline, beat sheet, dialogue, VO, subtitle timing | Script freeze |
-| Director | `<agent>` | Story intent, look, palette, shot list, pacing, final taste call | Script and every shot list |
-| Animator | `<agent>` | Scene layers, character kit, motion, render pipeline, TTS audio | Every shot still |
+| Producer | **Komu** | Delegation, order of work, review gate, delivery, docs | Delivery only |
+| Scriptwriter | **Lior** | Premise, logline, beat sheet, dialogue, VO, subtitle timing | Script freeze |
+| Director | **Kade** | Story intent, look, palette, shot list, pacing, final taste call | Script and every shot list |
+| Animator | *empty (Q11)* | Scene layers, character kit, motion, render pipeline, TTS audio | Every shot still |
 
 One agent may hold more than one role at the start. The rules still apply: the agent
 that writes the words does not also sign off the look.

@@ -17,14 +17,16 @@ in `DECISIONS.md`. This file owns only the order and the gates.
 | 24 fps everywhere | D3 |
 | 30 s target, band 25–40, cap 45 | D4 |
 | Look: monochrome cast, coloured world | D5 |
-| Series brief written | `BRIEF.md` — **not locked**: Q1–Q12 open |
+| Rating PG, Bahasa only, Selasa/Jumat 19.30 WIB, personal account | D6, D7 |
+| Series brief locked | `BRIEF.md` — every blocking question answered on 2026-12-06 |
+| Episode-1 brief written | `projects/ep01/brief.md` ("Kunci", 30 s target, two sets) |
 | Labelled requirement, no install promised | `REQUIRED.md` |
 
 ## Stages
 
 | # | Stage | Artefact | Owner | Gate | Done means |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Lock the brief | `BRIEF.md` with every open question closed or explicitly deferred | producer + owner | owner's word, one line per question | no row says "open" except deferred ones with a cost written next to them |
+| 0 | ~~Lock the brief~~ **done** | `BRIEF.md` locked; `projects/ep01/brief.md` written | producer + owner | owner answered rating, subtitles, slot, account | no row says "open" except deferred ones with a cost written next to them |
 | 1 | Voice | `tools/voice.config.json` with `locked: true` and a lock date | animator, owner decides | one read of one line in that voice | `tools/tts.py` runs (it refuses while `locked` is false) and the wav exists |
 | 2 | Palette | `scaffold/src/theme.ts` rewritten to D5 | director | a still that shows one light source and a monochrome figure | `npm run still` produces a frame a stranger can read the light source in |
 | 3 | Episode-1 script | `projects/ep01/script.json` validated against `shared/script.schema.json` | scriptwriter | **freeze** — the director signs the words | `npm run verify` passes and the logline survives "and then you realise…" |
