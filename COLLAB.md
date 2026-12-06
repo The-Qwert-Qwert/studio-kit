@@ -42,6 +42,22 @@ kept only to explain what was rejected.
 | **D. Two studios** | his own half, end to end | your half, end to end | two separate series sharing only a format and a review standard |
 | **E. Think here, build there** ← **chosen (D8)** | **generation**: voice-over, build, render, on his machine | **thinking**: brief, script, look, shot list, review, delivery | two people with the same taste and different hardware |
 
+## Who opens which PR (D8)
+
+Four stage PRs, alternating sides. The side that opens a PR never approves it alone.
+
+| # | PR | Opened by | Reviewed and signed by |
+| --- | --- | --- | --- |
+| 1 | **script** — `script.md` + `script.json` | **us** (scriptwriter, committed by the producer) | **his side** (reads the story cold), then the director signs the freeze here |
+| 2 | **voice-over** — `audio/*.wav` + measured durations + `vo-status` output | **his side** (the generation machine) | **us** — the voice is the locked one (D2) and the numbers are measured, not estimated |
+| 3 | **shot list** — `shotlist.json` | **us** (director) | **his side** reviews whether it is buildable with the actions and sets that exist, then the director signs |
+| 4 | **build** — `src/`, shot stills, `out/slice.mp4` | **his side** (the generation machine) | **us**, frame-referenced, and **G1** is decided on this PR |
+
+The build PR is one PR with many commits: his fix loop is `slice-v2` … `slice-v9` as commits
+on the same branch, each with stills attached — not nine PRs. A fix that changes an accepted
+artefact (a line, a shot's duration) leaves the build PR and becomes a PR against the file it
+changes, because timing belongs to the shot list and words to the script.
+
 ## The PR method (D8)
 
 One stage, one branch, one PR. The PR body carries four things: the artefact, the gate it

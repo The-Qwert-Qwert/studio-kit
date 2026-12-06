@@ -205,3 +205,36 @@ executed as an approval, not a signature block. `HANDOVER.md` sends a branch, no
 **Still open.** The partner's machine is not yet recorded anywhere in this repo
 (`REQUIREMENTS.md` Tier 2 is the checklist it has to meet); the handle (Q4); and who signs the
 cut when we disagree (Q10 — recommendation: the owner, with the objection recorded here).
+
+---
+
+## D9 · 2026-12-06 · owner · the generation side builds 2D at 24 fps, from one voice
+
+**Decision.** The partner's workflow note (recorded in `shared/generation-machine.md`) is
+accepted for hardware and rejected in four places, all of them decisions that already exist:
+
+1. **2D, not 3D.** The build is Remotion + SVG/canvas layers in `scaffold/`. No three.js, no
+   React Three Fiber, no `@remotion/three`, no rigs (D1 revisited, unchanged).
+2. **24 fps, not 30** (D3). Their note's "1080×1920, 30 fps" becomes 1080×1920 at 24.
+3. **One voice, chosen once** (D2). "Local scratch TTS now, cloud voice swapped in later
+   without changing shot timing" is refused: a different engine returns a different duration
+   for the same line, which re-times every shot list we own. Whatever is used for the first
+   measured line is the series voice.
+4. **Zero dialogue.** Their stage 2 says "jokes, beats, and character dialogue (~11 lines/ep)".
+   The ceiling of 11 is right; the dialogue is not. 6–10 narrator lines plus one closing line,
+   and no character ever speaks.
+
+**Why.** These are not taste calls that a cost argument can outvote. Three of the four are
+already recorded with reasoning, and the fourth — the voice swap — is the single failure mode
+that would cost a full re-measure of the episode after the render looks finished.
+
+**What this costs.** Nothing on the hardware; the RTX 3060 path, NVENC render flags, the
+one-model-at-a-time discipline and the still gate all survive, and they are real savings.
+
+**Overrides.** The partner's workflow note §1–§4 where they disagree with the list above.
+Nothing in `BRIEF.md`, `SERIES.md` or the decision log changes.
+
+**Still open.** Which engine is the one voice: a local model (Kokoro / Chatterbox, free,
+Apache/MIT, no quota) or the cloud engine `tools/tts.py` already targets. Proposal
+`docs/proposals/0002` puts the choice on the record; it is the owner's to make by listening to
+one line, before any VO is generated.

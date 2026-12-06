@@ -19,7 +19,7 @@ Everything not locked is still a question, and belongs in "Open questions".
 | Format | vertical 1080×1920 at **24 fps** (D3), **30 s target, band 25–40 s, hard cap 45 s** (D4). Per-episode value lives in the episode brief |
 | Rating | **PG** (D6) — self-applied, and it is a constraint on staging, not a label added at the end |
 | Cadence | **2 posts per week: Selasa and Jumat, 19.30 WIB** (producer default; one word from the owner changes it). Three to four days apart, one evening peak, Saturday left free to read the numbers |
-| Platform + account | **TikTok first**, on a **personal account we own and manage**; handle: open (Q4). Same master to Reels/Shorts only after G4. A personal account has no commercial sound library, so music is licensed or absent (Q6) |
+| Platform + account | **TikTok first**, on a **personal account we own and manage**. Display name **TQQ Studio** (temporary, owner 2026-12-06); the handle string is still open (Q4). Same master to Reels/Shorts only after G4. A personal account has no commercial sound library, so music is licensed or absent (Q6) |
 | Technique | 2D, code-rendered — Remotion + SVG/canvas layers, re-renderable from source (D1). three.js, R3F, 3D rigs and camera rigs are out of scope |
 | Voice | **One narrator, one voice, locked in `tools/voice.config.json` before the first line** (D2). Which voice: open (Q5) |
 | Words | **Zero dialogue.** 6–10 narrator lines plus one flat closing line per episode, ~60–90 words of Bahasa. No character ever speaks, and the narrator names people by the object they carry |
