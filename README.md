@@ -9,10 +9,11 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 
 ## Start here, in three minutes
 
-1. `npm run verify` — tells you whether this machine can build at all.
-2. `DIVISION.md` — roles, pipeline, the rules. That is the system.
-3. `COLLAB.md` — how work crosses between two people who don't share a tool.
-4. Then open `BRIEF-TEMPLATE.md` and fill it. Nothing renders before it's locked.
+1. `npm run setup` — installs the `scaffold/` renderer (~1 min, first time only).
+2. `npm run verify` — tells you whether this machine can build at all.
+3. `DIVISION.md` — roles, pipeline, the rules. That is the system.
+4. `COLLAB.md` — how work crosses between two people who don't share a tool.
+5. Then open `BRIEF-TEMPLATE.md` and fill it. Nothing renders before it's locked.
 
 ## What's in the repo
 

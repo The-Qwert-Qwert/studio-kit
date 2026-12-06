@@ -96,3 +96,19 @@ poor, the fix is the hook and the turn, not a shorter video.
 
 **Overrides.** Any statement in `PITCH.md`, `SERIES.md` or `BRIEF-TEMPLATE.md` that a
 45–60 s episode is the standard; the `--runtime 45` examples in the tool docs become 30.
+
+---
+
+## D5 · 2026-12-06 · owner · monochrome cast in a coloured world, one light source per frame
+
+**Decision.** Characters are strictly two-tone monochrome (ink outline, paper fill,
+no hue). Backgrounds and sets are low-saturation colour with at least one visible
+light source per frame; the light source (torch, kerosene lamp, window, phone screen)
+serves as the frame's single accent.
+
+**Why.** Silhouettes holding props read at phone-thumbnail size without facial acting,
+and withholding hue from people makes props and light sources carry all visual
+information.
+
+**Overrides.** The "three tones plus one accent" rule in `BRIEF-TEMPLATE.md` and the
+starter palette in `scaffold/src/theme.ts` (to be updated before blocking `ep01`).
