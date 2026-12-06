@@ -8,7 +8,7 @@ source. No manual timeline editing as the source of truth.
 3D rigs and camera rigs are out of scope: a shot is a time window over an ordered
 layer stack, and that is the only shot contract this project accepts.
 
-Series name: **<SERIES>** · Niche: **<NICHE>** · Language: **<LANGUAGE>**
+Series name: **KAMPUNG KOSONG** · Niche: **Indonesian-language horror, faceless monochrome figures, 30-second portrait episodes, TikTok first** · Language: **Bahasa Indonesia** (docs and code in English)
 
 ## Members
 
@@ -69,8 +69,7 @@ that writes the words does not also sign off the look.
   envelope, and narration never moves the mouth.
 - **Camera moves are simulated**: pan and zoom on the layer stack, and only because
   a beat needs it, never for decoration.
-- **Palette: three tones plus one accent.** Every light has a visible source. One
-  accent prop per frame, and it must clear the platform UI.
+- **Palette: monochrome cast, coloured world.** Every person is ink line and paper fill with no hue; the world carries three low-saturation tones plus one accent, and **the accent is the visible light source** (D5). One accent prop per frame, and it must clear the platform UI.
 - **Safe zones are measured, not assumed**: measure once per account and format on
   a real upload, then write the numbers here and never re-guess them.
 

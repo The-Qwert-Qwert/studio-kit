@@ -1,6 +1,6 @@
 # SERIES — KAMPUNG KOSONG
 
-Status: draft for review · Owner: producer · Technique: 2D, code-rendered (per `DECISIONS.md` D1)
+Status: **series approved, look locked as D5** · Owner: producer · Technique: 2D, code-rendered (per `DECISIONS.md` D1)
 
 The creative side of one series: premise, cast, rules, sample episodes. The project it
 serves is `PITCH.md`; this file answers "what is the show", not "why this show at all".
@@ -198,8 +198,9 @@ of "and then you realise…", it does not get built.
 ## Decisions this pitch forces
 
 1. **The look rule changes** — `BRIEF-TEMPLATE.md` says three tones plus one accent;
-   this says monochrome cast, coloured world. Needs a `DECISIONS.md` entry (D3) and a
-   palette rewrite in `scaffold/src/theme.ts` before any frame is blocked.
+   this says monochrome cast, coloured world. Recorded as **D5** in `DECISIONS.md` (drafted as
+   "D3", which is the frame rate), with a palette rewrite in `scaffold/src/theme.ts` before
+   any frame is blocked.
 2. **The narrator voice** — Indonesian, one voice, narration only, no character reads
    (D2). Until it is chosen and locked in `tools/voice.config.json`, no line is generated
    and no timing is real. Note: the scaffold's `Character.tsx` takes a `mouthOpen`

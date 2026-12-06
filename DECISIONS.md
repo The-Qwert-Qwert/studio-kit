@@ -96,3 +96,32 @@ poor, the fix is the hook and the turn, not a shorter video.
 
 **Overrides.** Any statement in `PITCH.md`, `SERIES.md` or `BRIEF-TEMPLATE.md` that a
 45–60 s episode is the standard; the `--runtime 45` examples in the tool docs become 30.
+
+---
+
+## D5 · 2026-12-06 · owner · the look is monochrome cast in a coloured world
+
+**Decision.** Every person on screen is monochrome — ink line, paper fill, no hue, no
+facial features. The world around them carries colour, low-saturation, with **one visible
+light source per frame**. One accent per frame, and the accent **is the light itself**
+(torch beam, kerosene lamp, phone screen). Colour never touches a person, with exactly one
+exception: the season's last shot.
+
+**Why.** A prop reads at thumbnail size where a face does not, so identity has to be the
+object carried — which is also the series' continuity engine (rule 3, props change hands).
+Because no person has hue, the first time colour touches a figure means something specific,
+and can be spent once. The reference captures support the craft half of this: the one
+channel in the table that reads well lights its frame (Bayangan Lilin, 39K), and the two
+flat grey ones read as cheap.
+
+**Overrides.** `BRIEF-TEMPLATE.md`'s "three tones plus one accent" as a description of the
+*cast*; the palette block in `scaffold/src/theme.ts` (`PALETTE`) is rewritten to this spec
+**before any frame is blocked** — the accent stops being a decorative prop colour and
+becomes the light source. `DIVISION.md`'s palette line inherits the same change.
+
+**Numbering note.** `PITCH.md` and `SERIES.md` both said this look decision "becomes D3".
+D3 is the frame rate; the look is D5. Corrected in both files, this entry is the owner.
+
+**Still open.** The accent's actual hex values, and whether the cast keeps `theme.ts`'s
+existing paper fill or goes to a colder two-tone. That is the director's first spec, not a
+brief decision.
