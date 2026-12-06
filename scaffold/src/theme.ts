@@ -17,13 +17,34 @@ export const EPISODE = {
   hardCapSeconds: 45,
 } as const;
 
-// Three tones plus one accent. Every light has a visible source.
+// D5. Monochrome cast in a low-saturation coloured world.
+// Every figure is ink line and paper fill with zero hue (R = G = B) and no facial features.
+// The world carries three low-saturation nocturnal tones.
+// One visible light source per frame, and the accent IS the light itself — never a decorative prop.
+// Colour never touches a person, except once in the season's last shot.
 export const PALETTE = {
-  tone1: "#10231f", // deepest: the set behind everything
-  tone2: "#e8dfd2", // mid: walls, paper, skin highlights
-  tone3: "#6b4f3a", // furniture, hair, line work
-  accent: "#c05a32", // ONE accent prop per frame, never decorative
-  ink: "#0b1512", // text and outlines
+  // Cast: strictly achromatic (0% saturation, zero hue). Two-tone only.
+  cast: {
+    ink: "#0d0d0d", // silhouette mass, outlines, limbs, subtitle shadow
+    paper: "#dedede", // faceless head/hands fill, neutral highlights, Bahasa subtitles
+  },
+
+  // World: three low-saturation nocturnal kampung tones. Never used on a person.
+  world: {
+    deep: "#121b22", // wet asphalt blue-black: night exterior, ceiling, doorway void, deep shadow
+    mid: "#293733", // damp moss-plaster: interior walls, concrete, night foliage
+    surface: "#43382e", // weathered kampung timber: wooden table, doorframe, floorboards, shelves
+  },
+
+  // Accent: the single visible light source per frame (lamp, torch beam, streetlamp).
+  // Never decorative; never paired with a second accent; never composites hue onto cast.
+  accent: "#e0a143", // warm tungsten / kerosene / sodium amber
+
+  // Flat aliases preserved for existing scaffold consumers; prefer cast.* and world.* in new code.
+  ink: "#0d0d0d",
+  tone1: "#121b22",
+  tone2: "#293733",
+  tone3: "#43382e",
 } as const;
 
 // Measured on a real upload, per account and format. These are placeholders:
