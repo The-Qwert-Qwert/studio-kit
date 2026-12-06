@@ -1,6 +1,8 @@
 # KAMPUNG KOSONG — ep01 "Kunci"
 
-Status: draft · Scriptwriter: Lior · Frozen: no
+Status: **FROZEN** · Scriptwriter: Lior · Frozen: **yes** — director Kade, 2026-12-06, signed on commit `608d2d9`
+
+> **Frozen means:** these words do not change except by an entry in `DECISIONS.md`. Timing is still provisional and belongs to the shot list once the voice-over is measured; the words belong to this file.
 
 > **PROVISIONAL TIMECODES:** Every timecode in this file is **PROVISIONAL** (target 30.000 s, D4 band 25–40 s) until the voice-over is generated and measured. After measurement, the shot list owns timing and this file owns words.
 
