@@ -13,11 +13,11 @@ Iyan pulang malam membawa gantungan kunci peninggalan neneknya, menyingkirkan sa
 | Beat | In–Out (PROVISIONAL) | Set | Story job | Audience knows |
 | --- | --- | --- | --- | --- |
 | B01 | 00:00.000–00:04.500 | `road` | Want | Iyan pulang malam ke rumah neneknya membawa senter dan gantungan kunci warisan. |
-| B02 | 00:04.500–00:10.000 | `road` | Obstacle | *Yang bawa sapu* menaruh sapu melintang di pintu kamar belakang sebagai peringatan tanpa kata. |
-| B03 | 00:10.000–00:14.500 | `road` | Choice | Iyan mengangkat sapu itu karena ingin tahu apa yang ia warisi. |
+| B02 | 00:04.500–00:10.000 | `back_room` | Obstacle | *Yang bawa sapu* menaruh sapu melintang di pintu kamar belakang sebagai peringatan tanpa kata. |
+| B03 | 00:10.000–00:14.500 | `back_room` | Choice | Iyan mengangkat sapu itu karena ingin tahu apa yang ia warisi. |
 | B04 | 00:14.500–00:20.500 | `back_room` | Escalation | Kamar belakang penuh deretan barang warga yang masih dipakai dan masih hangat. |
 | B05 | 00:20.500–00:26.500 | `back_room` | Turn | Kunci Iyan sendiri sudah tergantung di paku ketiga dari kiri dan sudah berkarat. |
-| B06 | 00:26.500–00:30.000 | `back_room` | Closing (Rule 1) | Di kampung itu, menjawab lewat barang berarti menjadi barangnya. |
+| B06 | 00:26.500–00:30.000 | `back_room` | Closing (Rule 1) | Jangan jawab kalau dipanggil pakai barang, bukan nama. |
 
 ## Script
 
@@ -29,7 +29,7 @@ Action: Iyan (`walk`, `idle`, `look`) di jalan depan rumah pada malam hari denga
 L01 | 00:00.800–00:04.000 (PROVISIONAL) | narrator: "Iyan pulang membawa senter dan gantungan kunci peninggalan neneknya."
 ```
 
-### B02 · `00:04.500–00:10.000` (PROVISIONAL) · `road`
+### B02 · `00:04.500–00:10.000` (PROVISIONAL) · `back_room`
 
 Action: *Yang bawa sapu* (`walk`, `set down`, `turn`, `walk`) menyandarkan sapu lidi melintang di depan pintu kamar belakang, lidi di bawah dan gagang rata, lalu pergi. Iyan (`walk`, `look`).
 
@@ -38,7 +38,7 @@ L02 | 00:05.000–00:07.600 (PROVISIONAL) | narrator: "Yang bawa sapu menyandark
 L03 | 00:07.900–00:09.700 (PROVISIONAL) | narrator: "Lidi di bawah, gagang rata. Tidak ada kata."
 ```
 
-### B03 · `00:10.000–00:14.500` (PROVISIONAL) · `road`
+### B03 · `00:10.000–00:14.500` (PROVISIONAL) · `back_room`
 
 Action: Iyan (`reach`, `lift`, `set down`, `walk`) mengangkat sapu itu ke samping, meletakkannya, lalu melangkah masuk ke kamar belakang.
 
@@ -69,7 +69,7 @@ L08 | 00:24.500–00:26.200 (PROVISIONAL) | narrator: "Sudah berkarat."
 Action: Iyan (`idle`, `look`) berdiri diam di kamar belakang dengan senter dan gantungan kunci di tangannya.
 
 ```
-L09 | 00:27.000–00:29.500 (PROVISIONAL) | narrator: "Di kampung itu, menjawab lewat barang berarti menjadi barangnya."
+L09 | 00:27.000–00:29.500 (PROVISIONAL) | narrator: "Jangan jawab kalau dipanggil pakai barang, bukan nama."
 ```
 
 ## Not said

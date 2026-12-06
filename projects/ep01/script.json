@@ -10,7 +10,7 @@
       "episode": "ep01",
       "title": "Kunci",
       "targetDurationSec": 30,
-      "wordCount": 72,
+      "wordCount": 71,
       "lines": [
         {
           "id": "L01",
@@ -26,7 +26,7 @@
           "text": "Yang bawa sapu menyandarkan sapunya melintang di pintu kamar belakang.",
           "in": 5.0,
           "dur": 2.6,
-          "set": "road"
+          "set": "back_room"
         },
         {
           "id": "L03",
@@ -34,7 +34,7 @@
           "text": "Lidi di bawah, gagang rata. Tidak ada kata.",
           "in": 7.9,
           "dur": 1.8,
-          "set": "road"
+          "set": "back_room"
         },
         {
           "id": "L04",
@@ -42,7 +42,7 @@
           "text": "Iyan mengangkat sapu itu karena ingin tahu apa yang ia warisi.",
           "in": 10.5,
           "dur": 3.3,
-          "set": "road"
+          "set": "back_room"
         },
         {
           "id": "L05",
@@ -79,7 +79,7 @@
         {
           "id": "L09",
           "speaker": "narrator",
-          "text": "Di kampung itu, menjawab lewat barang berarti menjadi barangnya.",
+          "text": "Jangan jawab kalau dipanggil pakai barang, bukan nama.",
           "in": 27.0,
           "dur": 2.5,
           "set": "back_room"

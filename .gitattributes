@@ -17,6 +17,8 @@
 *.mp3   binary
 *.pdf   binary
 
-# JSON is the contract: no one-line reformatting in a diff.
-*.json  -diff
+# JSON is the contract, so it must be reviewable: a schema-valid script or shot list
+# is approved by reading the diff, and `-diff` would render every one of them as
+# "binary files differ". Formatting stays stable because the checkers and the
+# templates fix the shape, not because the diff is hidden.
 package-lock.json linguist-generated=true
