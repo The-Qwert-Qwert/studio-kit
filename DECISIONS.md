@@ -238,3 +238,83 @@ Nothing in `BRIEF.md`, `SERIES.md` or the decision log changes.
 Apache/MIT, no quota) or the cloud engine `tools/tts.py` already targets. Proposal
 `docs/proposals/0002` puts the choice on the record; it is the owner's to make by listening to
 one line, before any VO is generated.
+
+---
+
+## D10 · 2026-12-06 · owner · the account is @tqq.mov, the brand is TQQ
+
+**Decision.** Handle **`@tqq.mov`**, display name **TQQ**. The `.mov` half is the movie-file
+pun, and it is the one place the code-rendered nature of the work is in the name.
+
+**Why.** It is short, it is ownable, it reads as a studio rather than a personal account,
+and it survives the series changing — KAMPUNG KOSONG is what we are making, TQQ is who
+makes it. A handle that encodes one series would have to be renamed at the second one.
+
+**What this changes.** Q4 in `BRIEF.md` is closed: the handle string is no longer blank, so
+the safe zones can finally be measured on the real account. `SAFE` in `theme.ts` stays
+placeholder until that measurement happens, and then it stops being a placeholder.
+
+---
+
+## D11 · 2026-12-06 · owner · the voice is a local engine, one voice, chosen once
+
+**Decision.** The series voice comes from a **local, commercially-safe TTS engine** on the
+generation machine — Kokoro 82M (Apache 2.0) or Chatterbox (MIT). No cloud TTS. Which of
+the two, and which voice, is chosen by ear on one sentence and locked in
+`tools/voice.config.json` with a lock date, before the first line of ep01 exists.
+
+**Why.** It costs nothing per line, has no quota and no rate limit, and the licence is safe
+for a personal account that may carry ads later. D2 is unchanged and is the constraint that
+matters: one voice for scratch and final, because a second engine gives the same line a
+different duration and re-times every shot list.
+
+**What this costs.** `tools/tts.py` speaks only to the cloud provider today, so a local
+engine needs an adapter before the VO stage opens. Proposal `0002` is approved by this
+entry; the adapter is one small PR, written by whoever holds the animator seat.
+
+**Overrides.** The "cloud voice swapped in later" line in the partner's note (already
+refused in D9), and the open question Q5 in `BRIEF.md`.
+
+---
+
+## D12 · 2026-12-06 · owner · the generation machine is Windows 11
+
+**Decision.** The generation machine runs **Windows 11**, so the build runs under **WSL2
+(Ubuntu 22.04 or newer, glibc 2.35+)**. The repository is used from inside WSL, not from
+Windows paths. Software encoding is the default (`npm run render`); hardware encoding is
+attempted only if `npx remotion gpu --gl=angle` proves a usable device inside WSL, and
+never with `--hardware-acceleration=required`.
+
+**Why.** Remotion's supported floor is Linux glibc 2.35+ and macOS 15+. Windows is outside
+it, and a build stage that starts on an unsupported host is where a week disappears. WSL2 is
+the documented route and it satisfies the glibc floor; everything else on that machine
+(5600G, 16 GB RAM, RTX 3060) already meets `REQUIRED.md` Tier 2.
+
+**What this costs.** NVENC through WSL is not assumed. The slice renders on CPU in about a
+minute according to the kit's own measurement, so a 30 s episode is minutes, not hours —
+which a twice-weekly cadence can live with.
+
+**Proof before the build PR.** The four commands from `REQUIRED.md` — `npm install`,
+`npm run typecheck`, `npm run still`, `npm run render` — run inside WSL with their output
+pasted into the PR. Until then "his machine can build it" is a claim.
+
+**Overrides.** `shared/generation-machine.md`'s OS row, which was blank.
+
+---
+
+## D13 · 2026-12-06 · owner · work circulates on `ch<NN>/ep<NN>` branches
+
+**Decision.** One integration branch per episode, `ch<NN>/ep<NN>`, and one short stage
+branch per PR: `ch<NN>/ep<NN>-script`, `-vo`, `-shotlist`, `-build`. Pre-episode setup is
+`ch00/setup`; a fix to a merged artefact is `fix/ch<NN>-ep<NN>-<topic>`; a proposal is
+`proposal/<NNNN>-<slug>`. Written down in `WORKFLOW.md`, which is the page everyone follows.
+
+**Why.** Branch naming was the one part of the method that was still only in chat. Without
+it, two people produce two branches for one stage and the PR order stops meaning anything.
+
+**Also settled here:** a chapter is a label (`chapter: ch01` in `script.json`), not a folder;
+an episode is a folder under `projects/`; nothing is overwritten when a new episode starts,
+and a dropped episode is marked abandoned rather than deleted.
+
+**Overrides.** Nothing in `DIVISION.md`. Branch naming was simply missing, and `WORKFLOW.md`
+is where it now lives.

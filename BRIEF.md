@@ -19,9 +19,9 @@ Everything not locked is still a question, and belongs in "Open questions".
 | Format | vertical 1080×1920 at **24 fps** (D3), **30 s target, band 25–40 s, hard cap 45 s** (D4). Per-episode value lives in the episode brief |
 | Rating | **PG** (D6) — self-applied, and it is a constraint on staging, not a label added at the end |
 | Cadence | **2 posts per week: Selasa and Jumat, 19.30 WIB** (producer default; one word from the owner changes it). Three to four days apart, one evening peak, Saturday left free to read the numbers |
-| Platform + account | **TikTok first**, on a **personal account we own and manage**. Display name **TQQ Studio** (temporary, owner 2026-12-06); the handle string is still open (Q4). Same master to Reels/Shorts only after G4. A personal account has no commercial sound library, so music is licensed or absent (Q6) |
+| Platform + account | **TikTok first**, on a **personal account we own and manage**: handle **`@tqq.mov`**, display name **TQQ** (D10). Same master to Reels/Shorts only after G4. A personal account has no commercial sound library, so music is licensed or absent (Q6) |
 | Technique | 2D, code-rendered — Remotion + SVG/canvas layers, re-renderable from source (D1). three.js, R3F, 3D rigs and camera rigs are out of scope |
-| Voice | **One narrator, one voice, locked in `tools/voice.config.json` before the first line** (D2). Which voice: open (Q5) |
+| Voice | **One narrator, one voice, from a local engine** — Kokoro 82M or Chatterbox, chosen by ear on one sentence and locked in `tools/voice.config.json` before the first line (D2, D11) |
 | Words | **Zero dialogue.** 6–10 narrator lines plus one flat closing line per episode, ~60–90 words of Bahasa. No character ever speaks, and the narrator names people by the object they carry |
 | Look | **Monochrome cast (ink line, paper fill, no hue), coloured low-saturation world, one visible light source per frame, one accent per frame — and the accent is the light itself** (D5). Colour never touches a person; the single exception is the season's last shot |
 | Cast | Six recurring figures plus Iyan, fixed here before anyone writes (table below) |
@@ -70,11 +70,10 @@ Closed on 2026-12-06: **Q1** rating (PG, D6) · **Q2** subtitles (Bahasa only) �
 - [ ] **Q1 · The viewing moment.** PG fixes who may watch; it does not fix when. Working
       assumption: night scroll, headphones, 19.30 slot. Only the owner can confirm it, and
       it matters because this format needs sound — a silent commute viewer loses the turn.
-- [ ] **Q4 · The handle.** The one field still blank on the account. It gates the safe-zone
-      measurement (`SAFE` in `theme.ts` stays placeholder) and nothing else.
-- [ ] **Q5 · Voice.** Which voice, and narrator gender (D2 fixes one voice, not which).
-      Recommendation: pick from `shared/tts-options.md`, lock in `tools/voice.config.json`,
-      then measure. Cost of guessing: every shot list re-times.
+- **Q4 closed** (D10): handle `@tqq.mov`, display name TQQ. The safe-zone measurement is now
+  possible and still pending — `SAFE` stays placeholder until it is done on the real account.
+- **Q5 closed** (D11): local engine, one voice. Which local model, and which voice, is chosen
+  by ear and locked in `tools/voice.config.json` before the first line.
 - [ ] **Q6 · Music.** Personal account means no commercial sound library. Recommendation:
       none for ep01 — room tone and crickets only, which is also the format's strongest
       instrument. Cost: a licence bought for a cut that does not need it.

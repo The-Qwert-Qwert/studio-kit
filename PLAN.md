@@ -27,7 +27,7 @@ in `DECISIONS.md`. This file owns only the order and the gates.
 | # | Stage | Artefact | Owner | Gate | Done means |
 | --- | --- | --- | --- | --- | --- |
 | 0 | ~~Lock the brief~~ **done** | `BRIEF.md` locked; `projects/ep01/brief.md` written | producer + owner | owner answered rating, subtitles, slot, account | no row says "open" except deferred ones with a cost written next to them |
-| 1 | Voice | `tools/voice.config.json` with `locked: true` and a lock date | animator, owner decides | one read of one line in that voice | `tools/tts.py` runs (it refuses while `locked` is false) and the wav exists |
+| 1 | Voice | a local-TTS adapter in `tools/tts.py` (proposal 0002, D11), then `tools/voice.config.json` with `locked: true` and a lock date | animator, owner decides by ear | one read of one line in that voice | `tools/tts.py` runs (it refuses while `locked` is false) and the wav exists |
 | 2 | Palette | `scaffold/src/theme.ts` rewritten to D5 | director | a still that shows one light source and a monochrome figure | `npm run still` produces a frame a stranger can read the light source in |
 | 3 | Episode-1 script | `projects/ep01/script.json` validated against `shared/script.schema.json` | scriptwriter | **freeze** — the director signs the words | `npm run verify` passes and the logline survives "and then you realise…" |
 | 4 | Voice-over | `projects/ep01/audio/*.wav` plus measured durations | animator | measurement, not estimate | `python3 tools/vo-status.py` reports every line present, total inside the D4 band |

@@ -22,9 +22,12 @@ relays. See `COLLAB.md` — that is the seam, and it is deliberately a folder.
 Short-form 2D animation series for TikTok. Every frame is rendered from code
 (Remotion + SVG/canvas); renders are disposable, source is the artifact.
 
-Language: <LANGUAGE> in everything the owner reads and in all on-screen text,
-subtitles and VO. Technical docs, code, variable names and commit messages stay
-in English.
+Language: Bahasa Indonesia in all on-screen text, subtitles and VO (D7). Technical
+docs, code, variable names and commit messages stay in English.
+
+Branch and PR: one integration branch per episode `ch<NN>/ep<NN>`, one stage branch
+per PR (`-script`, `-vo`, `-shotlist`, `-build`). One stage, one PR; a fix to an
+already-merged artefact is its own PR. See WORKFLOW.md.
 
 Work order is fixed, and nothing skips a gate:
 brief -> script (freezes) -> VO with measured durations -> shot list (director

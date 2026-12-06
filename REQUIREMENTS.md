@@ -9,7 +9,7 @@ that is not verified here is marked open, not estimated.
 | --- | --- | --- |
 | Primary surface | TikTok (Indonesia) | `PITCH.md` |
 | Secondary surface | Reels and Shorts, same master, only after G4 | `PITCH.md` |
-| Account | **personal account we own and manage** (D7); handle still open (Q4) | `BRIEF.md` |
+| Account | **personal account we own and manage** (D7), handle **`@tqq.mov`**, display name TQQ (D10) | `BRIEF.md` |
 | Sound library | **not available**: commercial-use tracks need a business account. Music is a bought licence or absent | D7 |
 | Upload constraints | one master per post; no re-cut for a second surface before G4 | `PITCH.md` |
 
@@ -34,15 +34,16 @@ the checklist it has to meet: Node 20 LTS, npm, git, Python 3.10+, ~2–3 GB per
 8 GB RAM comfortable, Linux glibc 2.35+ or macOS 15+. A GPU is optional — software encoding
 produces the same frames.
 
-**His specs are not yet recorded in this repo.** He sent them once; until they are a file
-here, "his machine can build it" is a claim, not a fact, and the first build PR is where it
-would fail. The record belongs at `shared/generation-machine.md`: the OS and version, Node
-and npm versions, RAM, free disk, and the four commands from `REQUIRED.md` with their output.
+**OS: Windows 11 (D12).** That is outside Remotion's supported floor, so the build runs under
+**WSL2 (Ubuntu 22.04+, glibc 2.35+)** and the repo is used from inside WSL. Specs are recorded
+in `shared/generation-machine.md`; the four commands from `REQUIRED.md` still have to be run
+inside WSL with their output pasted into the first build PR before "it can build it" is a fact.
 
 ## Money
 
 | Item | Value |
 | --- | --- |
+| Engine | **local TTS only** — Kokoro 82M (Apache 2.0) or Chatterbox (MIT) on the generation machine; no cloud engine, no per-line cost (D11) |
 | Recurring cost | one narrator read per episode — the only performance cost in the format |
 | TTS quota | open (Q7); the provider's rate limit is already recorded in `tools/voice.config.template.json` |
 | Music | none for ep01 — room tone only (D7 removes the commercial-library route) |

@@ -18,6 +18,7 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 
 | File | What it gives you |
 | --- | --- |
+| `WORKFLOW.md` | The order, the gates, branch/PR naming, and how episodes are structured — the page everyone follows |
 | `DIVISION.md` | Roles, pipeline, house rules, folder map — the system |
 | `DECISIONS.md` | Decisions that override a document, starting with the 2D lock |
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |

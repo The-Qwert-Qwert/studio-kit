@@ -11,7 +11,7 @@ claim into a fact.
 | CPU | AMD Ryzen 5 5600G | has integrated graphics — the render must not use it |
 | RAM | 16 GB DDR4 | above `REQUIRED.md`'s 8 GB comfortable floor |
 | GPU | NVIDIA RTX 3060, 12 GB VRAM | NVENC for rendering; also runs local LLMs, one at a time |
-| OS | not stated | must be Linux glibc 2.35+ or macOS 15+ (`REQUIRED.md` Tier 2). Windows is not a supported Remotion floor — if it is Windows, this row needs a decision before the build stage |
+| OS | **Windows 11** (D12) | outside Remotion's supported floor, so the build runs under **WSL2, Ubuntu 22.04+ (glibc 2.35+)**. Work from inside WSL, never from a `/mnt/c/...` path |
 
 ## Local models it is expected to run
 

@@ -1,6 +1,6 @@
 # 0002 — Choose the one voice: a local TTS engine, or the cloud engine we already target
 
-Status: proposal · Author: producer · Date: 2026-12-06 · Decision it needs: approve, change, or reject
+Status: **approved 2026-12-06 as D11** — local engine, no cloud · Author: producer · Date: 2026-12-06
 How it lands: a PR whose only job is this file. Merged = approved, and the approval names the
 engine.
 
