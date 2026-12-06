@@ -8,16 +8,16 @@ source. No manual timeline editing as the source of truth.
 3D rigs and camera rigs are out of scope: a shot is a time window over an ordered
 layer stack, and that is the only shot contract this project accepts.
 
-Series name: **<SERIES>** · Niche: **<NICHE>** · Language: **<LANGUAGE>**
+Series name: **KAMPUNG KOSONG** · Niche: **Indonesian-language horror, faceless monochrome figures, 30-second portrait episodes, TikTok first** · Language: **Bahasa Indonesia** (docs and code in English)
 
 ## Members
 
 | Role | Agent | Owns | Signs off |
 | --- | --- | --- | --- |
-| Producer | `<lead agent>` | Delegation, order of work, review gate, delivery, docs | Delivery only |
-| Scriptwriter | `<agent>` | Premise, logline, beat sheet, dialogue, VO, subtitle timing | Script freeze |
-| Director | `<agent>` | Story intent, look, palette, shot list, pacing, final taste call | Script and every shot list |
-| Animator | `<agent>` | Scene layers, character kit, motion, render pipeline, TTS audio | Every shot still |
+| Producer | **Komu** | Delegation, order of work, review gate, delivery, docs | Delivery only |
+| Scriptwriter | **Lior** | Premise, logline, beat sheet, dialogue, VO, subtitle timing | Script freeze |
+| Director | **Kade** | Story intent, look, palette, shot list, pacing, final taste call | Script and every shot list |
+| Animator | *empty (Q11)* | Scene layers, character kit, motion, render pipeline, TTS audio | Every shot still |
 
 One agent may hold more than one role at the start. The rules still apply: the agent
 that writes the words does not also sign off the look.
@@ -56,6 +56,10 @@ that writes the words does not also sign off the look.
   never regenerate silently.
 - **Notes are frame-referenced and actionable** (`S03 @ 00:04.500`).
 - **Nobody silently rewrites another role's file.** Propose, or ask.
+- **A signature is a PR approval by the owning role** (D8), and the reviewer is always the
+  other person. The four stage PRs are ordered: script, VO, shot list, build.
+- **A new thing needs a proposal** — `docs/proposals/NNNN-title.md`, approved by PR — before
+  it is built. New dependency, new format, new tool: same rule as a new decision.
 - **Git from the first commit.** Renders are disposable; source is the artifact.
 
 ## 2D specifics
@@ -69,8 +73,7 @@ that writes the words does not also sign off the look.
   envelope, and narration never moves the mouth.
 - **Camera moves are simulated**: pan and zoom on the layer stack, and only because
   a beat needs it, never for decoration.
-- **Palette: three tones plus one accent.** Every light has a visible source. One
-  accent prop per frame, and it must clear the platform UI.
+- **Palette: monochrome cast, coloured world.** Every person is ink line and paper fill with no hue; the world carries three low-saturation tones plus one accent, and **the accent is the visible light source** (D5). One accent prop per frame, and it must clear the platform UI.
 - **Safe zones are measured, not assumed**: measure once per account and format on
   a real upload, then write the numbers here and never re-guess them.
 
@@ -104,10 +107,13 @@ job of the shot). One schema file, and a checker that fails before a render star
     style-guide.md       director's house style, accumulates from stage 2
   scaffold/            runnable 2D Remotion pipeline (layers, character kit, slice)
   prompts/             one prompt per role, for whatever AI chat the other side uses
+  PROPOSAL-TEMPLATE.md  the shape a new idea takes before it is built (D8)
+  docs/proposals/       proposals, numbered, one per new thing
   tools/
     tts.py             one line = one request, skips existing audio
     vo-status.py       what audio exists, what is missing
-    check-names.py     fails the build on a banned name
+    check-script.py    validates script.json against script.schema.json
     check-shotlist.py  rejects a shot list whose numbers don't add up
+    check-names.py     fails the build on a banned name
     blocked-names.txt  names that must never appear (checked by check-names.py)
 ```

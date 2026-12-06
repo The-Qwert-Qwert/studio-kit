@@ -5,6 +5,9 @@ import { PALETTE } from "../theme";
 // A character is a vector kit: parts are separate shapes, and an action moves the
 // parts. Nothing here is imported art, so every pose is re-renderable from source.
 //
+// D5 look contract: strictly monochrome two-tone (PALETTE.cast.ink and PALETTE.cast.paper),
+// zero hue, zero facial features. Identity is carried by the prop, not the face.
+//
 // The action library is deliberately small: idle, reach, turn, sit, look.
 // "reach" is implemented; copy its shape for the rest.
 
@@ -15,42 +18,95 @@ export const Character: React.FC<{
   x?: number;
   y?: number;
   scale?: number;
-  /** RMS envelope value 0..1 for this frame, drives the mouth. 0 keeps it shut. */
+  /**
+   * Unused in KAMPUNG KOSONG (zero dialogue, faceless cast per D5; narration never
+   * moves a mouth). Retained on the prop signature for compatibility until stage-6
+   * animator cleanup removes it.
+   */
   mouthOpen?: number;
-}> = ({ action = "idle", x = 300, y = 700, scale = 1, mouthOpen = 0 }) => {
+}> = ({ action = "idle", x = 300, y = 700, scale = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // idle: a slow breath. Two frames of motion, so the cut never feels frozen.
-  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 4;  // reach: the arm travels once, over 0.8 s, starting 1 s in.
+  // idle: a slow breath. Subtle motion so a locked frame never reads as frozen art.
+  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 3;
+
+  // reach: the arm travels once, over 0.8 s, starting 1 s in.
   // Expressed in seconds-times-fps so a frame-rate change (D3) does not silently
   // turn a 0.8 s move into a different one.
   const reachStart = Math.round(1 * fps);
   const reachEnd = reachStart + Math.round(0.8 * fps);
-  const reach = action === "reach" ? interpolate(frame, [reachStart, reachEnd], [0, -70], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) : 0;
+  const reach =
+    action === "reach"
+      ? interpolate(frame, [reachStart, reachEnd], [0, -76], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
 
   return (
     <g transform={`translate(${x} ${y + breath}) scale(${scale})`}>
-      {/* torso */}
-      <rect x={-90} y={90} width={180} height={220} rx={56} fill={PALETTE.tone3} />
-      {/* head */}
-      <circle cx={0} cy={30} r={78} fill={PALETTE.tone2} />
-      {/* hair */}
-      <path d="M -78 6 A 78 78 0 0 1 78 6 L 78 -8 A 84 66 0 0 0 -78 -8 Z" fill={PALETTE.tone3} />
-      {/* eyes */}
-      <circle cx={-26} cy={34} r={7} fill={PALETTE.ink} />
-      <circle cx={26} cy={34} r={7} fill={PALETTE.ink} />
-      {/* mouth: a swap driven by the VO envelope, never by a guess */}
-      {mouthOpen > 0.02 ? (
-        <ellipse cx={0} cy={66} rx={16} ry={6 + mouthOpen * 12} fill={PALETTE.ink} />
-      ) : (
-        <rect x={-14} y={64} width={28} height={4} rx={2} fill={PALETTE.ink} />
-      )}
-      {/* arm that carries the action */}
-      <rect x={62} y={110 + reach} width={34} height={150} rx={17} fill={PALETTE.tone3} />
+      {/* legs: grounded silhouette standing on the room floor */}
+      <path
+        d="M -54 326 L -10 326 L -14 584 C -14 596 -52 596 -52 584 Z"
+        fill={PALETTE.cast.ink}
+      />
+      <path
+        d="M 10 326 L 54 326 L 52 584 C 52 596 14 596 14 584 Z"
+        fill={PALETTE.cast.ink}
+      />
+
+      {/* torso: natural sloped shoulders curving smoothly into coat/shirt silhouette */}
+      <path
+        d="M -18 46 L 18 46 C 54 50 84 68 88 104 L 74 340 L -74 340 L -88 104 C -84 68 -54 50 -18 46 Z"
+        fill={PALETTE.cast.ink}
+      />
+
+      {/* neck */}
+      <rect x={-16} y={20} width={32} height={36} fill={PALETTE.cast.ink} />
+
+      {/* resting left arm flowing smoothly from left shoulder + monochrome paper hand */}
+      <path
+        d="M -78 78 C -96 86 -104 114 -102 152 L -96 276 C -95 288 -70 288 -70 276 L -66 138 Z"
+        fill={PALETTE.cast.ink}
+      />
+      <ellipse
+        cx={-83}
+        cy={290}
+        rx={12}
+        ry={16}
+        fill={PALETTE.cast.paper}
+        stroke={PALETTE.cast.ink}
+        strokeWidth={4}
+      />
+
+      {/* right arm carrying the action + monochrome paper hand */}
+      <g transform={`translate(0 ${reach})`}>
+        <path
+          d="M 78 78 C 96 86 104 114 102 152 L 96 276 C 95 288 70 288 70 276 L 66 138 Z"
+          fill={PALETTE.cast.ink}
+        />
+        <ellipse
+          cx={83}
+          cy={290}
+          rx={12}
+          ry={16}
+          fill={PALETTE.cast.paper}
+          stroke={PALETTE.cast.ink}
+          strokeWidth={4}
+        />
+      </g>
+
+      {/* head: blank neutral paper oval outlined in ink — no eyes, no mouth, zero hue */}
+      <ellipse
+        cx={0}
+        cy={-24}
+        rx={46}
+        ry={56}
+        fill={PALETTE.cast.paper}
+        stroke={PALETTE.cast.ink}
+        strokeWidth={6}
+      />
     </g>
   );
 };

@@ -1,8 +1,12 @@
 # PITCH — TQQ Studio
 
-Status: draft for review · Owner: producer · Written: 2026-12-06 (revised after review)
+Status: approved · Owner: producer · Written: 2026-12-06 (revised after review)
 Creative side (series, cast, rules) is `SERIES.md`. This file is about the **niche** and
 the **shape of the product**, not about a story.
+
+> **Story pitches do not live here.** A chapter or episode idea goes in `docs/pitches/` from
+> `PITCH-TEMPLATE.md`, on its own branch and its own PR (D14). This file is the locked studio
+> and format pitch, and a pitch never edits it.
 
 **Name:** TQQ Studio — short, ownable, and it matches the handle the collaboration already
 runs under, so account, repo and work read as one thing from day one. Titles, watermark
@@ -154,8 +158,9 @@ no verified TikTok benchmark for this category and will not quote one as if I di
 1. **The per-episode runtime inside the band** — 25, 30 or 40 s, decided by the measured
    voice-over, not before it.
 2. **The look decision** — monochrome cast, coloured world, one light source per frame.
-   It contradicts `BRIEF-TEMPLATE.md`'s "three tones plus one accent", so it becomes D3 in
-   `DECISIONS.md` before anyone blocks a frame.
+   It contradicts `BRIEF-TEMPLATE.md`'s "three tones plus one accent", so it is recorded as
+   **D5** in `DECISIONS.md` before anyone blocks a frame (drafted as "D3", which is the
+   frame rate).
 3. **The narrator voice** — one voice for the whole run (D2). Nothing is timed until locked.
 4. **Who owns which stage** — `DIVISION.md`; still open, and it should close before either
    of us builds a set.

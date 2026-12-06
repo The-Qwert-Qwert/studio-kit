@@ -1,5 +1,10 @@
 # Handover — what to give him, and what to ask for
 
+**Superseded in part by D8:** the files below are no longer emailed as a zip. He gets read
+access to the repo and works through pull requests, one stage per branch. What he needs is
+not a pack, it is a branch, a PR template and the rule that his approval on a stage is a
+signature. The table below still says *which* files matter at which stage.
+
 No OpenBot, no install, no account. Four files and one paragraph.
 
 ## Send him

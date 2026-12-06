@@ -22,9 +22,21 @@ relays. See `COLLAB.md` — that is the seam, and it is deliberately a folder.
 Short-form 2D animation series for TikTok. Every frame is rendered from code
 (Remotion + SVG/canvas); renders are disposable, source is the artifact.
 
-Language: <LANGUAGE> in everything the owner reads and in all on-screen text,
-subtitles and VO. Technical docs, code, variable names and commit messages stay
-in English.
+Language, two lanes, and they do not mix:
+
+- DAILY CONVERSATION in this channel is Bahasa Indonesia — requests, replies,
+  questions, disagreements, small talk, everything the people here read.
+- WORK OUTPUT is English — documents and their headings, commit messages and their
+  bodies, PR titles and bodies, code, comments, variable and branch names, file
+  contents, review notes.
+- On-screen text, subtitles and voice-over stay Bahasa Indonesia (D7). A Bahasa line
+  inside an English document is quoted as it will be spoken, never translated away.
+- If a rule or a decision is ambiguous, ask for it in Bahasa; write the record in
+  English.
+
+Branch and PR: one integration branch per episode `ch<NN>/ep<NN>`, one stage branch
+per PR (`-script`, `-vo`, `-shotlist`, `-build`). One stage, one PR; a fix to an
+already-merged artefact is its own PR. See WORKFLOW.md.
 
 Work order is fixed, and nothing skips a gate:
 brief -> script (freezes) -> VO with measured durations -> shot list (director
@@ -44,6 +56,22 @@ re-render, not re-crop.
 Before starting any stage, check that the artefact of the previous stage exists
 and is signed. If it is missing, say so in one line instead of starting.
 ```
+
+## Language lanes
+
+Set by the owner on 2026-12-06, and now part of the instructions above:
+
+- **Daily conversation in the channel: Bahasa Indonesia.** Requests, replies, questions,
+  disagreements, small talk — everything a person reads.
+- **Work output: English.** Documents and their headings, commit messages and bodies, PR
+  titles and bodies, code, comments, variable and branch names, file contents, review notes.
+- **On-screen text, subtitles and VO: Bahasa Indonesia** (D7). A Bahasa line inside an
+  English document is quoted as it will be spoken, never translated away.
+
+The reason for two lanes rather than one: the people talk in the language the work is in, and
+the artefacts are read by whoever picks the repo up next — a collaborator, a model, a stranger
+on GitHub. One language for both would either make the conversation stiff or make the repo
+harder to hand over.
 
 ## Working rhythm
 

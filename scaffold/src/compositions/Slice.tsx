@@ -32,7 +32,7 @@ export const Slice: React.FC = () => {
             width="1080"
             height="1920"
             viewBox="0 0 1080 1920"
-            style={{ position: "absolute", inset: 0 }}
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
           >
             <Character action={frame > 168 ? "reach" : "idle"} x={380} y={940} scale={1.05} />
           </svg>

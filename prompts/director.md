@@ -23,8 +23,10 @@ Rules, non-negotiable:
 
 Return, in this order:
 
-1. **Treatment** — 5 lines: look, palette (three tones plus one accent), how the
+1. **Treatment** — 5 lines: look, palette (monochrome cast, coloured low-saturation world,
+   one visible light source per frame, and the accent **is** the light — D5), how the
    character moves, how the camera behaves, what the audience should feel at the turn.
+   The cut is PG (D6): no blood, no visible death, nothing lingered on.
 2. **Shot table** — `id | in | dur | framing | layers | action | expression |
    accentProp | subtitle in/out | intent`.
 3. **`shotlist.json`** — the same content, machine-readable, with `series`,
