@@ -45,7 +45,7 @@ inside WSL with their output pasted into the first build PR before "it can build
 | --- | --- |
 | Engine | **local TTS only** — Kokoro 82M (Apache 2.0) or Chatterbox (MIT) on the generation machine; no cloud engine, no per-line cost (D11) |
 | Recurring cost | one narrator read per episode — the only performance cost in the format |
-| TTS quota | open (Q7); the provider's rate limit is already recorded in `tools/voice.config.template.json` |
+| TTS quota | **none** — the voice is a local engine (D11). What replaces the quota is one listening test per candidate model, not money |
 | Music | none for ep01 — room tone only (D7 removes the commercial-library route) |
 | Paid assets | none planned; five sets, six figures and one light source per frame are built once |
 | Monetisation | not planned and not estimated. No CPM/RPM claim is made anywhere in this repo, because none is verified |

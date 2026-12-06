@@ -49,6 +49,22 @@ assets. Each is a decision in `DECISIONS.md` before it is a task.
 | G3 | after 8 episodes | returning viewers, and comments quoting a rule back |
 | G4 | after 8 episodes | does a Reels/Shorts posting of the same master change anything |
 
+## Known gaps a stage must close before it opens
+
+- **Stage 4** opens only after `tools/check-shotlist.py` validates every
+  `projects/*/shotlist.json`, not just `projects/_template/` as `npm run verify` does today.
+  Same fix the script contract already got.
+- **Stage 1** (voice lock) includes the `tools/tts.py` local adapter, and the adapter also
+  makes `tools/vo-status.py` read `engine` from `voice.config.json` instead of hardcoding
+  `gemini-3.8-flash-tts`, and emit exact durations with ceiling-rounded 24 fps frame counts
+  rather than two-decimal seconds. Both are animator work in one PR.
+- **Stage 5b** cannot sign ep01 until the `@tqq.mov` safe zones are measured on a real upload
+  and written into `SAFE`.
+- `shared/shotlist.schema.json` needs the pre-stage-4 pass described in proposal `0003`.
+
+This plan's stage numbers are finer than `WORKFLOW.md`'s (nine here, seven there). Where they
+disagree, `WORKFLOW.md` is the order and this file is the detail.
+
 ## First three asks
 
 Each names one role and one file. Sent only after stage 0 closes.

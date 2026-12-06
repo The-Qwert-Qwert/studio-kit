@@ -77,10 +77,10 @@ Closed on 2026-12-06: **Q1** rating (PG, D6) · **Q2** subtitles (Bahasa only) �
 - [ ] **Q6 · Music.** Personal account means no commercial sound library. Recommendation:
       none for ep01 — room tone and crickets only, which is also the format's strongest
       instrument. Cost: a licence bought for a cut that does not need it.
-- [ ] **Q7 · Budget.** A number for TTS quota and any paid asset, or "zero by default".
-- [ ] **Q8 · Split.** Which `COLLAB.md` split the partner owns (A Commissioner, B
-      Co-writer, C Director, D Two studios). Reversible — it decides who signs, not who
-      may work.
+- [ ] **Q7 · Budget.** A number for any paid asset, or "zero by default". There is no TTS
+      quota to fund any more: the voice is local (D11).
+- **Q8 closed** (D8): **split E — think here, build there.** The partner owns generation
+      (VO, build, render); this side owns brief, script, look, shot list, review, delivery.
 - [ ] **Q9 · Episode-1 set scope.** How many of the five sets are built before the slice is
       approved. Recommendation: two (back room, road) — ep01's turn happens in both.
 - [ ] **Q10 · Final sign-off.** Who signs the cut when the owner and the director disagree.

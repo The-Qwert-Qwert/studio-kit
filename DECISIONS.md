@@ -259,9 +259,19 @@ placeholder until that measurement happens, and then it stops being a placeholde
 ## D11 · 2026-12-06 · owner · the voice is a local engine, one voice, chosen once
 
 **Decision.** The series voice comes from a **local, commercially-safe TTS engine** on the
-generation machine — Kokoro 82M (Apache 2.0) or Chatterbox (MIT). No cloud TTS. Which of
-the two, and which voice, is chosen by ear on one sentence and locked in
-`tools/voice.config.json` with a lock date, before the first line of ep01 exists.
+generation machine. No cloud TTS. Which model, and which voice, is chosen by ear on a
+**listening test of Bahasa lines** and locked in `tools/voice.config.json` with a lock date,
+before the first line of ep01 exists.
+
+**Amended 2026-12-06, after the director's review — the first draft of this entry named the
+wrong candidates.** It said Kokoro 82M or Chatterbox. `shared/tts-options.md` (checked against
+each model's Hugging Face metadata) records that Kokoro's card lists **`en` only**, and that
+Chatterbox's 23 languages include `ms` but **not `id`** — Malay is a different language with
+different pronunciation, a stopgap and not a lock. Neither can read Bahasa Indonesia. The
+candidate that survives is **`Qwen3-TTS` (Apache 2.0)**, the only one of the three with
+published Indonesian finetunes (`alkhrzmy/qwen3-tts-0.6b-indonesian`; their quality was not
+checked). The lock therefore waits on a five-line Bahasa listening test, not on one sentence
+in an English voice.
 
 **Why.** It costs nothing per line, has no quota and no rate limit, and the licence is safe
 for a personal account that may carry ads later. D2 is unchanged and is the constraint that

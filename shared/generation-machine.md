@@ -23,10 +23,11 @@ swaps otherwise. Local TTS candidates: Kokoro 82M (Apache 2.0), Chatterbox (MIT)
 
 ## Rendering
 
-Prove the discrete GPU is the one rendering, not the 5600G's integrated graphics, before any
-timed render: `npx remotion gpu --gl=angle`. Render with
-`npx remotion render --gl=angle --hardware-acceleration if-possible`, and use
-`--video-bitrate` rather than `--crf` so NVENC stays active. `shared/tech-notes.md` records
+**D12 governs this paragraph: software encoding is the default**, because the build runs under
+WSL2 where NVENC is not assumed. Render with `npm run render` (`--crf`). Hardware encoding is
+attempted only after `npx remotion gpu --gl=angle` proves a usable device *inside WSL*; then
+the render is `--hardware-acceleration=if-possible` with `--video-bitrate` instead of `--crf`,
+and never `=required`, which fails the render when no encoder exists. `shared/tech-notes.md` records
 the failure this produces when the encoder is listed but the device is not usable.
 
 ## What this machine does **not** change — read before the first build PR

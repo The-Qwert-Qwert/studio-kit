@@ -13,16 +13,25 @@ someone feels ready.** Every stage PR proves that with the artefact and the sign
 | --- | --- | --- | --- | --- | --- |
 | 0 | Brief | `BRIEF.md` (+ `projects/epNN/brief.md` per episode) | producer | owner | no row says "open" without a written cost |
 | 1 | Look | `scaffold/src/theme.ts`, `shared/style-guide.md` | director | director | a still where a stranger can name the light source |
-| 2 | Script | `projects/epNN/script.md` + `script.json` | scriptwriter | **director signs the freeze** | `verify`; the turn survives "and then you realise…" |
-| 3 | Voice-over | `projects/epNN/audio/*.wav` + measured durations | generation side | producer checks, director hears | measured, not estimated; total inside the D4 band; one locked voice |
-| 4 | Shot list | `projects/epNN/shotlist.json` | director | director | `tools/check-shotlist.py` signed; shots add to the measured total exactly |
-| 5 | Build | `src/`, stills, `out/*.mp4` | generation side | director reviews, **G1** decided | no `must` notes open; PG; safe zones respected |
-| 6 | Review loop | commits on the same build PR (`slice-v2…v9`) | generation side | director, frame-referenced | `S03 @ 00:04.500` in the note shape, or it is not a note |
-| 7 | Delivery | final render + reconciled docs | producer | owner | every number in the docs matches the file it describes |
+| 1a | **Voice lock** (once, before any line) | `tools/voice.config.json`, `locked: true` | animator, owner decides by ear | owner, on a five-line Bahasa listening test | one engine, one voice, written down before audio exists (D2, D11) |
+| 2 | Script | `projects/epNN/script.md` + `script.json` | scriptwriter | **director signs the freeze**; the generation side reviews for buildability | `verify`; the turn survives "and then you realise…" |
+| 3 | Voice-over | `projects/epNN/audio/*.wav` + `audio/manifest.json` | generation side | producer checks the numbers, **director auditions every file** | `vo-status.py` reports zero missing; measured, never estimated; total inside the D4 band |
+| 4 | Shot list | `projects/epNN/shotlist.md` + `shotlist.json` | director | director signs; the generation side confirms it is buildable first | `check-shotlist.py` signed; shots add to the measured total exactly |
+| 5a | Build — **stills gate** | one still per shot | generation side | director approves the stills **before any motion** | framing, light source, accent, PG — each still approved or rejected on its own |
+| 5b | Build — the cut | `src/`, `out/slice.mp4` then `out/epNN.mp4` | generation side | director reviews frame-referenced; **G1 is decided on the ep01 slice** | no `must` notes open; PG; safe zones respected |
+| 6 | Delivery | final render + reconciled docs | producer | owner | every number in the docs matches the file it describes |
 
-`npm run verify` runs on every PR: environment, banned names, script against its schema,
-the shot list, and the typecheck. A green check is not an approval; the owning role's
-approval is the signature, and it is always the other person's (D8).
+**Two gates that used to be implicit and are now rows:** the voice is locked *before* any
+line exists, because a voice change re-times everything after it; and the **safe zones are
+measured on `@tqq.mov`** — a real upload — before 5b or delivery signs anything off. Until
+then `SAFE` in `theme.ts` is a placeholder and no cut is publishable.
+
+`npm run verify` runs on every PR: environment, banned names, the script against its schema,
+the template shot list, and the typecheck. Two honest limits: `check-shotlist` checks
+`projects/_template/shotlist.json` today, **not** the episode's own shot list, and proposal
+`0001` (run `verify` in CI) is not merged — so **paste the `verify` output in the PR body**
+until it is. A green check is not an approval; the owning role's approval is the signature,
+and it is always the other person's (D8).
 
 ## 2. Branch and PR naming
 
@@ -48,6 +57,23 @@ short branch per stage.
 - **Merge only when** the owning role has approved and `verify` is green. Merged means
   signed, and the merge commit is the record.
 
+**Merge targets:** a stage PR and a `fix/` PR merge into `ch<NN>/ep<NN>`; the episode branch
+merges into `main` **at delivery only**. That is what keeps `main` shippable and keeps four
+stage PRs from racing each other.
+
+**When a review note changes timing, the cascade is fixed and runs backwards:**
+
+1. If the words change: a `fix/ch<NN>-ep<NN>-script` PR first, with a `DECISIONS.md` line —
+   the script is frozen and unfreezing it is a decision, not an edit.
+2. Then any line re-recorded: a `fix/...-vo` PR, because the measured duration is what the
+   shot list depends on.
+3. Then the shot list: a `fix/...-shotlist` PR.
+4. Only then does `-build` resume to a new commit, and it syncs by **merge commit, never by
+   rebase or force-push**.
+
+A build note that would change timing therefore pauses the build PR. Re-cropping around a
+line that is the wrong length is the failure this order exists to prevent.
+
 ## 3. How a series, a chapter and an episode are structured
 
 ```
@@ -56,14 +82,25 @@ DECISIONS.md      every change that overrides a document — append-only, number
 SERIES.md         the show: premise, cast, rules, sample episodes
 PITCH.md          why this show exists at all
 WORKFLOW.md       this file: order, gates, circulation
+shared/
+  sets/           the five sets, built once and reused by every episode
+  cast/           the character kit and its action library (D5 silhouette rules)
+  audio/          room tone and SFX — ep01 has no music, so this is the whole bed (D7)
 projects/
   ep01/           one folder per episode
-    brief.md script.md script.json shotlist.json
-    audio/        committed voice-over, never regenerated silently
-    src/          the episode's composition
-    out/          renders — gitignored, disposable
+    brief.md script.md script.json
+    shotlist.md shotlist.json      the director's treatment + the machine contract
+    audio/                        committed voice-over, never regenerated silently
+      manifest.json               what exists, its measured duration, its engine
+    src/                          the episode's composition, wired to shared/sets + cast
+    out/                          renders — gitignored, disposable
   ep02/ …         a new folder, never an edit to ep01
 ```
+
+The 15-second slice is **a frame window of the episode's own shot list**, not a second shot
+list that overwrites the first: `projects/ep01/shotlist.json` stays the whole episode and the
+slice renders first 360 frames of it, or a `slice-shotlist.json` beside it. Either way the
+episode's list is never replaced by the slice's.
 
 **Nothing is ever overwritten.** A new episode is a new folder. An earlier episode keeps
 its script, its shot list, its audio and its history; adding `ep02` cannot touch `ep01`.
