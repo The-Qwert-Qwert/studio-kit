@@ -35,7 +35,7 @@ No git client, no command line: every host has upload-and-commit in the browser.
 | **Python 3** | 3.10+ | `tts.py`, `vo-status.py`, `check-names.py` (standard library only) |
 | **Remotion** | latest 4.x, via `npm` | the renderer. **Do not pre-install Chrome** |
 | Disk | ~2–3 GB per project | `node_modules` plus Remotion's downloaded browser |
-| RAM | 8 GB comfortable | renders are CPU-bound; a 45 s 1080×1920 cut is minutes, not hours |
+| RAM | 8 GB comfortable | renders are CPU-bound; a 30 s 1080×1920 cut is minutes, not hours |
 | Linux only | glibc 2.35+ | Remotion's stated floor; older distros and Alpine are unsupported |
 | macOS only | macOS 15 (Sequoia)+ | Remotion's stated floor |
 
@@ -58,13 +58,13 @@ cd scaffold
 npm install          # ~1 min, 247 packages
 npm run typecheck    # 0 errors
 npm run still        # out/still.png
-npm run render       # out/slice.mp4 — 15 s, 1080x1920, 450 frames, < 1 min on a laptop
+npm run render       # out/slice.mp4 — 15 s, 1080x1920, 360 frames, < 1 min on a laptop
 ```
 
 If those four lines pass, the machine can run the project. Verified here on
 6 Dec 2026 (Node 20.20.2, npm 10.8.2, Linux): install 1 min, still ~40 s including
 the browser download, full slice render 45 s, output exactly 15.000 s at
-1080x1920 / 30 fps. A missing font or a broken `npm` shows up on line 3, not on the
+1080x1920 / 24 fps (D3). A missing font or a broken `npm` shows up on line 3, not on the
 day of a deadline.
 
 ## Accounts

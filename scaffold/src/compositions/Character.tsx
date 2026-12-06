@@ -22,9 +22,12 @@ export const Character: React.FC<{
   const { fps } = useVideoConfig();
 
   // idle: a slow breath. Two frames of motion, so the cut never feels frozen.
-  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 4;
-  // reach: the arm travels once, over 0.8 s, starting at frame 30.
-  const reach = action === "reach" ? interpolate(frame, [30, 54], [0, -70], {
+  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 4;  // reach: the arm travels once, over 0.8 s, starting 1 s in.
+  // Expressed in seconds-times-fps so a frame-rate change (D3) does not silently
+  // turn a 0.8 s move into a different one.
+  const reachStart = Math.round(1 * fps);
+  const reachEnd = reachStart + Math.round(0.8 * fps);
+  const reach = action === "reach" ? interpolate(frame, [reachStart, reachEnd], [0, -70], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   }) : 0;

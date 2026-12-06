@@ -4,21 +4,22 @@ import { AccentProp, SafeGuides, Set, Subtitle } from "./Layers";
 import { Character } from "./Character";
 import { PALETTE } from "../theme";
 
-// The vertical slice: one character, one set, one line, 15 seconds.
+// The vertical slice: one character, one set, one line, 15 seconds (360 frames at 24 fps).
 // It exists to prove the pipeline, not to be the series. Replace the copy, keep
 // the shape: shots -> layers -> motion -> subtitle -> safe zones.
 
 const SHOTS = [
-  { id: "S01", from: 0, duration: 150, line: "" },
-  { id: "S02", from: 150, duration: 180, line: "Satu kalimat pendek, diukur dari audio." },
-  { id: "S03", from: 330, duration: 120, line: "" },
+  { id: "S01", from: 0, duration: 120, line: "" }, // 5.0 s
+  { id: "S02", from: 120, duration: 144, line: "Satu kalimat pendek, diukur dari audio." }, // 6.0 s
+  { id: "S03", from: 264, duration: 96, line: "" }, // 4.0 s
 ] as const;
 
 export const Slice: React.FC = () => {
   const frame = useCurrentFrame();
 
   // A simulated camera move: the stack scales, nothing in the stack knows about it.
-  const push = interpolate(frame, [0, 450], [1, 1.06], {
+  // 360 frames = the 15 s slice at 24 fps (D3).
+  const push = interpolate(frame, [0, 360], [1, 1.06], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -33,7 +34,7 @@ export const Slice: React.FC = () => {
             viewBox="0 0 1080 1920"
             style={{ position: "absolute", inset: 0 }}
           >
-            <Character action={frame > 210 ? "reach" : "idle"} x={380} y={940} scale={1.05} />
+            <Character action={frame > 168 ? "reach" : "idle"} x={380} y={940} scale={1.05} />
           </svg>
           <AccentProp />
         </Set>

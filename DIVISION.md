@@ -64,7 +64,7 @@ that writes the words does not also sign off the look.
   subtitle, UI-safe overlay). A shot lists its layers, not a camera rig.
 - Characters are **vector kits**: head, torso, arms, legs, eyes, mouth as separate
   shapes, plus a small named action library (idle, turn, reach, sit, walk, look).
-  Reuse beats invention — eight actions cover a 45-second cut.
+  Reuse beats invention — eight actions cover a 30-second cut.
 - **Mouth shapes are swaps**, not meshes: 3–4 shapes driven by the VO's RMS
   envelope, and narration never moves the mouth.
 - **Camera moves are simulated**: pan and zoom on the layer stack, and only because
