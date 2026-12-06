@@ -169,3 +169,39 @@ reinforces "no music for ep01". The safe-zone measurement still waits on the han
 
 **Overrides.** `BRIEF.md`'s open rows for language, cadence and account; `REQUIREMENTS.md`'s
 account row.
+
+---
+
+## D8 · 2026-12-06 · owner · thinking here, generation there, exchanged as PRs
+
+**Decision.** The work splits in two:
+
+- **This side** does the thinking: brief, script, look, shot list, review notes, delivery.
+  Paid models, this machine.
+- **The partner's side** does the generation: voice-over, build, render, on the machine
+  whose specs he sent. He does not need this repo's tooling to review — he needs the files.
+
+Every artefact crosses as a **pull request**: one stage, one branch, one PR. **A PR approval
+by the owning role is the signature** the pipeline gates already ask for, and the reviewer is
+always the other side. Nothing new enters the project without a `docs/proposals/*.md`
+approved by PR first.
+
+**Why.** The kit's gates are files, and a PR carries exactly the four things a gate needs in
+one place: the file, the diff, the reviewer's note attached to a commit, and the signature.
+It removes the two failure modes `COLLAB.md` warned about — "which file is latest" and prose
+feedback drifting from the artefact — without adding a tool to either side.
+
+**The order is not negotiable, and it is the one thing this split can get wrong.** Generation
+happens in the middle of the pipeline, not at the end: **script freezes, then VO is measured,
+then the shot list is signed, then the build.** So the PR sequence is fixed — script PR, VO
+PR, shot list PR, build PR — and a shot list PR that arrives before the VO PR is rejected on
+the artefact rule, not on taste. A PR that reorders those four is the only merge this project
+refuses by default.
+
+**What this changes.** `COLLAB.md`'s exchange table ("zip the brief and script, repo later")
+is superseded: the repo is the interface from now on. `DIVISION.md`'s signature column is
+executed as an approval, not a signature block. `HANDOVER.md` sends a branch, not a zip.
+
+**Still open.** The partner's machine is not yet recorded anywhere in this repo
+(`REQUIREMENTS.md` Tier 2 is the checklist it has to meet); the handle (Q4); and who signs the
+cut when we disagree (Q10 — recommendation: the owner, with the objection recorded here).

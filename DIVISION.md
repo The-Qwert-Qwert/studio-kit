@@ -56,6 +56,10 @@ that writes the words does not also sign off the look.
   never regenerate silently.
 - **Notes are frame-referenced and actionable** (`S03 @ 00:04.500`).
 - **Nobody silently rewrites another role's file.** Propose, or ask.
+- **A signature is a PR approval by the owning role** (D8), and the reviewer is always the
+  other person. The four stage PRs are ordered: script, VO, shot list, build.
+- **A new thing needs a proposal** — `docs/proposals/NNNN-title.md`, approved by PR — before
+  it is built. New dependency, new format, new tool: same rule as a new decision.
 - **Git from the first commit.** Renders are disposable; source is the artifact.
 
 ## 2D specifics
@@ -103,6 +107,8 @@ job of the shot). One schema file, and a checker that fails before a render star
     style-guide.md       director's house style, accumulates from stage 2
   scaffold/            runnable 2D Remotion pipeline (layers, character kit, slice)
   prompts/             one prompt per role, for whatever AI chat the other side uses
+  PROPOSAL-TEMPLATE.md  the shape a new idea takes before it is built (D8)
+  docs/proposals/       proposals, numbered, one per new thing
   tools/
     tts.py             one line = one request, skips existing audio
     vo-status.py       what audio exists, what is missing

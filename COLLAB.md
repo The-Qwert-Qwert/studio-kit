@@ -21,16 +21,16 @@ Anybody may produce any of those files. The rule is not who owns the tool, it is
 why his side can hand you a document typed in whatever they use, and your agents
 can check it in seconds.
 
-## Exchange mechanics — pick one, cheapest first
+## Exchange mechanics — **settled: the repo is the interface**
 
-| Way | Needs from him | Good for | Breaks when |
-| --- | --- | --- | --- |
-| Shared folder in chat/Drive/WhatsApp (zip per stage) | nothing | first two stages, deciding if you like working together | versions collide, "which file is latest" |
-| **One git repo he can reach** (his GitHub account, or his own GitLab, or a repo you both clone) | a GitHub/GitLab account | everything after the brief — versions, diffs, review notes attached to a commit | he doesn't use git |
-| One shared doc per stage (Notion/Google Doc) | one account | notes and feedback, never code | long docs drift from the files |
+Superseded by D8: work crosses as pull requests, from the first file. The older options are
+kept only to explain what was rejected.
 
-Recommendation: **zip for the brief and the script**, then a repo the moment a
-render exists. Renders are the point where "which version" stops being a joke.
+| Way | Chosen | Why / why not |
+| --- | --- | --- |
+| **One repo, one PR per stage** | **yes (D8)** | a PR carries the file, the diff, the reviewer's note on a commit, and the signature in one place |
+| Shared folder in chat/Drive/WhatsApp (zip per stage) | no | versions collide, "which file is latest" — exactly what a PR answers |
+| One shared doc per stage (Notion/Google Doc) | no | long docs drift from the files, and the file is the gate |
 
 ## Task splits — pick one, then write it into `BRIEF.md`
 
@@ -40,6 +40,29 @@ render exists. Renders are the point where "which version" stops being a joke.
 | **B. Co-writer** | premise, beat sheet, words, VO direction | look, shot list, build, delivery | he writes, you produce |
 | **C. Director** | look and feel, shot list, review notes | script, build, delivery | he has a visual eye, and reviewing is what he enjoys |
 | **D. Two studios** | his own half, end to end | your half, end to end | two separate series sharing only a format and a review standard |
+| **E. Think here, build there** ← **chosen (D8)** | **generation**: voice-over, build, render, on his machine | **thinking**: brief, script, look, shot list, review, delivery | two people with the same taste and different hardware |
+
+## The PR method (D8)
+
+One stage, one branch, one PR. The PR body carries four things: the artefact, the gate it
+passes (`npm run verify` and the stage gate), the measured numbers it relies on, and who
+signs it. **An approval by the owning role is the signature** the pipeline asks for, and the
+reviewer is always the other side — nobody approves their own artefact alone.
+
+- **The order is fixed:** script PR → VO PR (measured durations) → shot list PR → build PR.
+  A shot list PR before the VO PR is rejected on the artefact rule. Generation sits in the
+  middle of the pipeline, not at the end.
+- **Review notes live on the PR**, in the shape below, frame-referenced. A note that cannot
+  name a file or a frame is a conversation, and conversations do not block a merge.
+- **A disagreement does not merge.** It becomes a numbered entry in `DECISIONS.md` in the same
+  PR, and the entry is what the next stage relies on.
+- **New anything needs a proposal.** A file the kit does not have, a tool, a format change, a
+  dependency: `docs/proposals/NNNN-short-title.md` from `PROPOSAL-TEMPLATE.md`, approved by
+  PR before it is built. A proposal that is only a paragraph in chat is not a proposal.
+- **Never force-push a branch under review.** Add commits; the reviewer's notes point at
+  lines that must still exist.
+- **A render is reviewed as an attachment, not as a binary in the repo.** Renders stay in
+  `out/` and out of history; the PR links the file.
 
 Anything below the line is a **decision right**, not a task: whoever owns a stage
 signs it off, and the other person proposes instead of rewriting. Splitting by

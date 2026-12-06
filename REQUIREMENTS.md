@@ -27,6 +27,18 @@ that is not verified here is marked open, not estimated.
 | Words | zero dialogue; 6–10 narrator lines + one closing line |
 | Codec | whatever the scaffold's render command produces; verified output so far: 15.000 s, 1080×1920, 24/1 fps, 360 frames |
 
+## The generation machine (D8)
+
+The partner generates the voice-over and the build on his own machine. `REQUIRED.md` Tier 2 is
+the checklist it has to meet: Node 20 LTS, npm, git, Python 3.10+, ~2–3 GB per project,
+8 GB RAM comfortable, Linux glibc 2.35+ or macOS 15+. A GPU is optional — software encoding
+produces the same frames.
+
+**His specs are not yet recorded in this repo.** He sent them once; until they are a file
+here, "his machine can build it" is a claim, not a fact, and the first build PR is where it
+would fail. The record belongs at `shared/generation-machine.md`: the OS and version, Node
+and npm versions, RAM, free disk, and the four commands from `REQUIRED.md` with their output.
+
 ## Money
 
 | Item | Value |
