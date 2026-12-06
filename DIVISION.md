@@ -106,7 +106,8 @@ job of the shot). One schema file, and a checker that fails before a render star
   tools/
     tts.py             one line = one request, skips existing audio
     vo-status.py       what audio exists, what is missing
-    check-names.py     fails the build on a banned name
+    check-script.py    validates script.json against script.schema.json
     check-shotlist.py  rejects a shot list whose numbers don't add up
+    check-names.py     fails the build on a banned name
     blocked-names.txt  names that must never appear (checked by check-names.py)
 ```

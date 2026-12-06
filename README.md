@@ -32,7 +32,7 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 | `shared/tts-options.md` | Verified voice options: licences, language coverage, why one voice |
 | `projects/_template/` | An empty episode with the right shape: brief, script, script.json, shotlist.json |
 | `scaffold/` | A runnable 2D Remotion pipeline: layers, character kit, shot stack, verified render |
-| `tools/` | `tts.py`, `vo-status.py`, `check-names.py`, `check-shotlist.py`, `check-env.sh` |
+| `tools/` | `check-script.py`, `check-shotlist.py`, `tts.py`, `vo-status.py`, `check-names.py`, `check-env.sh` |
 | `.gitignore` / `.gitattributes` | Renders ignored, voice-over committed on purpose, secrets out, line endings normalised |
 
 ## How work flows

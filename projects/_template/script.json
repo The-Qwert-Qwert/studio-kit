@@ -2,14 +2,24 @@
   "schemaVersion": "1.0.0",
   "series": "<SERIES>",
   "chapter": "ch01",
-  "language": "<LANGUAGE>",
-  "character": "<main character>",
-  "targetDurationSec": 15,
+  "chapterTitle": "<chapter title in Bahasa>",
+  "language": "id",
+  "character": "<the one protagonist who has a name>",
   "episodes": [
     {
-      "id": "ep01",
+      "episode": "ep01",
+      "title": "<episode title in Bahasa>",
+      "targetDurationSec": 30,
+      "wordCount": 0,
       "lines": [
-        { "id": "L01", "speaker": "narrator", "text": "<the line>", "in": 5.4, "dur": 5.0, "set": "<set-id>" }
+        {
+          "id": "L01",
+          "speaker": "narrator",
+          "text": "<the line, in Bahasa Indonesia>",
+          "in": 0.8,
+          "dur": 4.0,
+          "set": "road"
+        }
       ]
     }
   ]

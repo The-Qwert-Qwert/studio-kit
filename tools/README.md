@@ -1,13 +1,23 @@
 # tools
 
-Three small scripts that make the house rules executable. Python 3 standard library
+Four small scripts that make the house rules executable. Python 3 standard library
 only — nothing to install. The TTS one needs an API key in the environment.
 
 | Script | Rule it enforces | Run |
 | --- | --- | --- |
+| `check-script.py` | `script.json` matches `shared/script.schema.json` before anyone builds on it | `python3 tools/check-script.py` (every `projects/*/script.json`) or `python3 tools/check-script.py projects/ep01/script.json` |
 | `tts.py` | one line = one request; existing audio is never re-performed | `GEMINI_API_KEY=... python3 tools/tts.py --script projects/ep01/script.json --out projects/ep01/audio --target-sec 30` |
 | `vo-status.py` | a manifest built across several days still describes the whole episode | `python3 tools/vo-status.py --script projects/ep01/script.json --audio projects/ep01/audio` |
 | `check-names.py` | a banned name fails the build instead of shipping | `python3 tools/check-names.py` (`--list` to see the list) |
+
+`npm run verify` runs `check-env`, `check-names`, `check-script` and `check-shotlist`
+before the typecheck, so a script or a shot list that breaks its own contract fails the
+build rather than the render. `projects/_template/` is skipped: its placeholders are
+deliberately not valid values.
+
+`check-script.py` is a subset validator, not a JSON Schema implementation. It covers the
+keywords the two contract files use and **fails on a keyword it does not know** — a
+contract that quietly stops checking is worse than one that fails loudly.
 
 ## Setup, once
 
