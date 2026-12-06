@@ -45,6 +45,7 @@ short branch per stage.
 | Pre-episode setup (brief, decisions, palette, contracts) | `ch00/setup` | `ch00/setup` |
 | A fix to an already-merged artefact | `fix/ch<NN>-ep<NN>-<topic>` | `fix/ch01-ep01-shot03-timing` |
 | A proposal | `proposal/<NNNN>-<slug>` | `proposal/0001-verify-on-pr` |
+| A story pitch | `pitch/<slug>` | `pitch/ep02-children-count`, `pitch/ch02-the-tenants` |
 
 - **One stage, one branch, one PR.** The build PR is the exception in commits only: the
   `v2…v9` fix loop is commits on `ch01/ep01-build`, not nine PRs.
@@ -119,6 +120,50 @@ What is disposable, and what is not:
 - An episode that is dropped is **never deleted**: `brief.md` gets `Status: abandoned`
   and a `DECISIONS.md` line. The folder stays, because the record of a rejected idea is
   cheaper than the argument to re-litigate it.
+
+## 3a. Story pitches, the chapter kick-off, and when an episode's story is written
+
+### Pitching (D14)
+
+Anyone may pitch — owner, partner, scriptwriter, director. Copy `PITCH-TEMPLATE.md` to
+`docs/pitches/ch<NN>-<slug>.md` for a chapter arc or `docs/pitches/ep<NN>-<slug>.md` for a
+single episode, on branch `pitch/<slug>`, and open a PR against `main`.
+
+The pitch carries: scope, logline, which of the three rules it tests, cast and sets used with
+anything new flagged in bold, the turn in one sentence, and the PG and cultural check. **A pitch
+that needs a new figure, set, action or rule carries its own `DECISIONS.md` entry in the same
+PR** — the cast table and the five sets are locked, and a pitch is not where they grow quietly.
+
+The owner merges an approved pitch; the director confirms D5, PG and the turn; the producer
+confirms scope. A rejected or parked pitch stays in `docs/pitches/` as `Status: rejected` with
+its reason. The root `PITCH.md` is never edited by a story pitch.
+
+### Kicking off a new chapter
+
+1. **An approved pitch exists** in `docs/pitches/`, merged, on `main`.
+2. **Producer registers the arc** in `SERIES.md` — the chapter's spine and its episode list —
+   and in `DECISIONS.md` for anything the pitch flagged as new: a figure, a set, a rule.
+3. **Stage 0 for the episode**: `projects/epNN/brief.md` on the branch `ch<NN>/ep<NN>`.
+4. Then the normal order: Stage 2 script (freezes) → Stage 3 VO (measured) → Stage 4 shot list
+   (signed) → Stage 5 stills, then the cut → Stage 6 delivery.
+
+**Stage 1 (Look) and Stage 1a (Voice Lock) are series-level and do not repeat.** The palette,
+the style guide and the locked voice are the same assets for every chapter; a new chapter that
+"needs a different look" is a `DECISIONS.md` entry, not a stage. Line ids are chapter-unique, so
+**a new chapter starts again at `L01`** while ep02 of the same chapter continues from where
+ep01 stopped.
+
+### When an episode's story is written
+
+| What | When | Where |
+| --- | --- | --- |
+| A high-level idea, a turn, a chapter spine | **anytime** — it is a pitch, and it waits for nothing | `docs/pitches/`, or noted in `SERIES.md` |
+| The episode contract: cast, sets, line count, runtime target, publish slot | **Stage 0**, right before the episode enters production | `projects/epNN/brief.md` |
+| The words | **Stage 2**, and they must freeze before any voice-over exists | `projects/epNN/script.md` + `script.json` |
+
+Drafting `ep02`'s brief or script **may overlap** with `ep01`'s build PR: separate folders,
+separate branches, separate line ids. What never overlaps is one episode's own gate order —
+script before voice-over before shot list before build, per episode.
 
 ## 4. Anything new needs a proposal
 

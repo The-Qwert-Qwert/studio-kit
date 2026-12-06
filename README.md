@@ -22,6 +22,8 @@ It is a template. The cast, the niche, the language and the look are yours to fi
 | `DIVISION.md` | Roles, pipeline, house rules, folder map — the system |
 | `DECISIONS.md` | Decisions that override a document, starting with the 2D lock |
 | `BRIEF-TEMPLATE.md` | The locked-decisions document, blank |
+| `PITCH-TEMPLATE.md` | The shape a story pitch takes before it is built (D14) |
+| `docs/pitches/` | Chapter and episode pitches, one branch and one PR each — rejected ones stay with their reason |
 | `CHANNEL.md` | Channel name and the instructions that make agents follow the gates |
 | `COLLAB.md` | How two people work on one series without sharing a tool, and the splits |
 | `HANDOVER.md` | What to send a collaborator, and the paragraph to send with it |

@@ -234,10 +234,10 @@ one-model-at-a-time discipline and the still gate all survive, and they are real
 **Overrides.** The partner's workflow note §1–§4 where they disagree with the list above.
 Nothing in `BRIEF.md`, `SERIES.md` or the decision log changes.
 
-**Still open.** Which engine is the one voice: a local model (Kokoro / Chatterbox, free,
-Apache/MIT, no quota) or the cloud engine `tools/tts.py` already targets. Proposal
-`docs/proposals/0002` puts the choice on the record; it is the owner's to make by listening to
-one line, before any VO is generated.
+**Still open.** Which *model* is the one voice. D11 settled the class (local, commercially
+safe); this entry only refused the cloud swap. Kokoro and base Chatterbox are ruled out on
+language grounds — see the D11 amendment — and the live shortlist is in
+`shared/tts-options.md`.
 
 ---
 
@@ -281,6 +281,16 @@ different duration and re-times every shot list.
 **What this costs.** `tools/tts.py` speaks only to the cloud provider today, so a local
 engine needs an adapter before the VO stage opens. Proposal `0002` is approved by this
 entry; the adapter is one small PR, written by whoever holds the animator seat.
+
+**Status, 2026-12-06 — still open, and now researched by the generation side.** D11 fixes the
+engine class; it does not name a model. Stated as fact rather than as a decision: **the local
+Bahasa Indonesia engine is under research by the generation side**, and the lock in
+`tools/voice.config.json` waits on their **five-line Bahasa listening test**. The licence-checked
+shortlist and the traps to skip live in `shared/tts-options.md`; nothing there is chosen yet.
+Out on language: Kokoro (`en` only), base Chatterbox (`ms`, no `id`). Out on licence:
+`facebook/mms-tts-ind`, the `F5-TTS-INDO-FINETUNE` family, Fish Speech checkpoints — all
+non-commercial. Proposal `0002` holds the shape of the choice; the model and the voice id stay
+the owner's, decided by ear.
 
 **Overrides.** The "cloud voice swapped in later" line in the partner's note (already
 refused in D9), and the open question Q5 in `BRIEF.md`.
@@ -328,3 +338,31 @@ and a dropped episode is marked abandoned rather than deleted.
 
 **Overrides.** Nothing in `DIVISION.md`. Branch naming was simply missing, and `WORKFLOW.md`
 is where it now lives.
+
+---
+
+## D14 · 2026-12-06 · owner · anyone may pitch a story; the studio pitch is never overwritten
+
+**Decision.** Story ideas for upcoming chapters and episodes arrive as their own document, never
+as an edit to the root `PITCH.md`. **Anyone may pitch** — owner, partner, scriptwriter, director
+— by copying `PITCH-TEMPLATE.md` to `docs/pitches/ch<NN>-<slug>.md` (a chapter arc) or
+`docs/pitches/ep<NN>-<slug>.md` (a single episode), on branch `pitch/<slug>`, and opening a PR
+that targets `main`.
+
+**Approved** means merged by the owner, with the director checking that it fits D5, PG and the
+turn rule, and the producer checking scope. A pitch that needs a new cast member, a new set or a
+new rule is not a pitch detail: it carries its own `DECISIONS.md` entry in the same PR.
+**Rejected or parked** pitches stay in `docs/pitches/` as `Status: rejected` with the reason.
+Nothing in that folder is ever deleted.
+
+**Why.** `PITCH.md` is the locked studio and format pitch — the niche, the shape of the product,
+the bets and how we find out if they are right. Story ideas change weekly; the format does not.
+Sharing one file means every new idea edits a document a decision already froze, and the record
+of *why the show exists* drifts with the first good idea anyone has.
+
+**What this changes.** `WORKFLOW.md` gains a subsection on pitching, the chapter kick-off, and
+when an episode's story is written. `PITCH-TEMPLATE.md` and `docs/pitches/` give the rule a
+shape. `PITCH.md` gains a two-line pointer; its body is untouched.
+
+**Overrides.** Nothing. A pitch is not a stage: an approved pitch enters production at Stage 0
+like any other episode.

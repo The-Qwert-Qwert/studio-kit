@@ -26,6 +26,7 @@ in `DECISIONS.md`. This file owns only the order and the gates.
 
 | # | Stage | Artefact | Owner | Gate | Done means |
 | --- | --- | --- | --- | --- | --- |
+| 0a | A story pitch, if a new arc or episode is being proposed first | `docs/pitches/<chNN\|epNN>-<slug>.md` | anyone | owner merges; director checks D5/PG/turn, producer checks scope (D14) | `Status: pitch` becomes merged, and anything new is in `DECISIONS.md` |
 | 0 | ~~Lock the brief~~ **done** | `BRIEF.md` locked; `projects/ep01/brief.md` written | producer + owner | owner answered rating, subtitles, slot, account | no row says "open" except deferred ones with a cost written next to them |
 | 1 | Voice | a local-TTS adapter in `tools/tts.py` (proposal 0002, D11), then `tools/voice.config.json` with `locked: true` and a lock date | animator, owner decides by ear | one read of one line in that voice | `tools/tts.py` runs (it refuses while `locked` is false) and the wav exists |
 | 2 | Palette | `scaffold/src/theme.ts` rewritten to D5 | director | a still that shows one light source and a monochrome figure | `npm run still` produces a frame a stranger can read the light source in |
@@ -61,6 +62,11 @@ assets. Each is a decision in `DECISIONS.md` before it is a task.
 - **Stage 5b** cannot sign ep01 until the `@tqq.mov` safe zones are measured on a real upload
   and written into `SAFE`.
 - `shared/shotlist.schema.json` needs the pre-stage-4 pass described in proposal `0003`.
+
+Story ideas arrive as pitches (`PITCH-TEMPLATE.md`, `docs/pitches/`, D14) and are never edits to
+the root `PITCH.md`. An episode's story is written in two moments, not one: the idea can be
+pitched any time, the episode contract (`projects/epNN/brief.md`) is written at stage 0 just
+before production, and the words at stage 2 where they freeze.
 
 This plan's stage numbers are finer than `WORKFLOW.md`'s (nine here, seven there). Where they
 disagree, `WORKFLOW.md` is the order and this file is the detail.

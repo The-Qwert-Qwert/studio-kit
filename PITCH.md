@@ -4,6 +4,10 @@ Status: approved · Owner: producer · Written: 2026-12-06 (revised after review
 Creative side (series, cast, rules) is `SERIES.md`. This file is about the **niche** and
 the **shape of the product**, not about a story.
 
+> **Story pitches do not live here.** A chapter or episode idea goes in `docs/pitches/` from
+> `PITCH-TEMPLATE.md`, on its own branch and its own PR (D14). This file is the locked studio
+> and format pitch, and a pitch never edits it.
+
 **Name:** TQQ Studio — short, ownable, and it matches the handle the collaboration already
 runs under, so account, repo and work read as one thing from day one. Titles, watermark
 and channel name inherit it.
