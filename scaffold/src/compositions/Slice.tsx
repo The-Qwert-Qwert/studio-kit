@@ -1,25 +1,42 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { AccentProp, SafeGuides, Set, Subtitle } from "./Layers";
 import { Character } from "./Character";
-import { PALETTE } from "../theme";
+import { PALETTE, VIDEO } from "../theme";
+import { secToFrames, shotWindow, subtitleWindow } from "../timeline";
 
 // The vertical slice: one character, one set, one line, 15 seconds (360 frames at 24 fps).
 // It exists to prove the pipeline, not to be the series. Replace the copy, keep
 // the shape: shots -> layers -> motion -> subtitle -> safe zones.
 
-const SHOTS = [
-  { id: "S01", from: 0, duration: 120, line: "" }, // 5.0 s
-  { id: "S02", from: 120, duration: 144, line: "Satu kalimat pendek, diukur dari audio." }, // 6.0 s
-  { id: "S03", from: 264, duration: 96, line: "" }, // 4.0 s
-] as const;
+type SliceShot = {
+  id: string;
+  inSec: number;
+  durSec: number;
+  line: string;
+  subtitle?: { inSec: number; outSec: number };
+};
+
+const SHOTS: readonly SliceShot[] = [
+  { id: "S01", inSec: 0, durSec: 5, line: "" },
+  {
+    id: "S02",
+    inSec: 5,
+    durSec: 6,
+    line: "Satu kalimat pendek, diukur dari audio.",
+    subtitle: { inSec: 5.4, outSec: 10.4 },
+  },
+  { id: "S03", inSec: 11, durSec: 4, line: "" },
+];
+
+const S02_START_FRAME = secToFrames(SHOTS[1].inSec);
 
 export const Slice: React.FC = () => {
   const frame = useCurrentFrame();
 
   // A simulated camera move: the stack scales, nothing in the stack knows about it.
-  // 360 frames = the 15 s slice at 24 fps (D3).
-  const push = interpolate(frame, [0, 360], [1, 1.06], {
+  // VIDEO.durationInFrames = 360 frames (15 s slice at 24 fps per D3).
+  const push = interpolate(frame, [0, VIDEO.durationInFrames], [1, 1.06], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -29,34 +46,62 @@ export const Slice: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "50% 60%" }}>
         <Set>
           <svg
-            width="1080"
-            height="1920"
-            viewBox="0 0 1080 1920"
+            width={VIDEO.width}
+            height={VIDEO.height}
+            viewBox={`0 0 ${VIDEO.width} ${VIDEO.height}`}
             style={{ position: "absolute", inset: 0 }}
           >
-            <Character action={frame > 168 ? "reach" : "idle"} x={380} y={940} scale={1.05} />
+            <Character
+              action={frame >= S02_START_FRAME ? "reach" : "idle"}
+              actionStartFrame={S02_START_FRAME}
+              x={380}
+              y={940}
+              scale={1.05}
+            />
           </svg>
           <AccentProp />
         </Set>
       </AbsoluteFill>
 
-      {SHOTS.map((shot) => (
-        <Sequence key={shot.id} from={shot.from} durationInFrames={shot.duration} name={shot.id}>
-          <ShotOverlay line={shot.line} shotStart={shot.from} />
-        </Sequence>
-      ))}
+      {SHOTS.map((shot) => {
+        const { from, durationInFrames } = shotWindow(shot.inSec, shot.durSec);
+        const sub = shot.subtitle
+          ? subtitleWindow(shot.subtitle.inSec, shot.subtitle.outSec, shot.inSec)
+          : { startFrame: 0, endFrame: durationInFrames };
+
+        return (
+          <Sequence key={shot.id} from={from} durationInFrames={durationInFrames} name={shot.id}>
+            <ShotOverlay
+              line={shot.line}
+              startFrame={sub.startFrame}
+              endFrame={Math.min(sub.endFrame, durationInFrames)}
+            />
+          </Sequence>
+        );
+      })}
 
       <SafeGuides />
     </AbsoluteFill>
   );
 };
 
-// Subtitle lives inside its shot, so it can never cross a cut. In the real
-// pipeline the in/out comes from the measured audio, not from a fixed fade.
-const ShotOverlay: React.FC<{ line: string; shotStart: number }> = ({ line, shotStart }) => {
+// Subtitle lives inside its shot, so it can never cross a cut. Fade duration
+// adapts to fps (D3) and stays inside [startFrame, endFrame].
+const ShotOverlay: React.FC<{ line: string; startFrame: number; endFrame: number }> = ({
+  line,
+  startFrame,
+  endFrame,
+}) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   if (!line) return null;
-  const opacity = interpolate(frame, [0, 8, 150, 158], [0, 1, 1, 0], {
+
+  const span = Math.max(2, endFrame - startFrame);
+  const fade = Math.min(Math.round(0.33 * fps), Math.floor(span / 2));
+  const inEnd = startFrame + fade;
+  const outStart = Math.max(inEnd, endFrame - fade);
+
+  const opacity = interpolate(frame, [startFrame, inEnd, outStart, endFrame], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

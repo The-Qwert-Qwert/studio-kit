@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "series": "<SERIES>",
   "episode": "slice",
-  "fps": 30,
+  "fps": 24,
   "width": 1080,
   "height": 1920,
   "runtimeSec": 15,

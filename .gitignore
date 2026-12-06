@@ -1,4 +1,4 @@
-# ── secrets ────────────────────────────────────────────────────────────────
+# ── secrets ──────────────────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
@@ -7,7 +7,7 @@
 credentials*.json
 service-account*.json
 
-# ── node / render pipeline ─────────────────────────────────────────────────
+# ── node / render pipeline ───────────────────────────────────────────────────
 node_modules/
 .pnp.*
 npm-debug.log*
@@ -21,30 +21,31 @@ build/
 coverage/
 *.tsbuildinfo
 
-# ── renders: disposable and reproducible, kept out of history ──────────────
+# ── renders: disposable and reproducible, kept out of history ────────────────
 out/
 scaffold/out/
 projects/*/stills/
 !**/out/.gitkeep
 
-# ── voice config: COMMITTED on purpose ─────────────────────────────────────
+# ── voice config: COMMITTED on purpose ───────────────────────────────────────
 # tools/voice.config.json carries the locked voice and its lock date, which is
 # part of the record. It holds no secret; the API key lives in the environment.
 
-# ── audio: COMMITTED on purpose ────────────────────────────────────────────
+# ── audio: COMMITTED on purpose ──────────────────────────────────────────────
 # Voice-over is an artifact, not a render — the API cannot reproduce a line.
-# Do not add projects/*/audio/ here. Only scratch takes are ignored.
+# Do not add projects/*/audio/ here. Only scratch takes and TTS benchmarks are ignored.
 projects/*/audio/tmp/
 *.tmp.wav
+sandbox/
 
-# ── python ─────────────────────────────────────────────────────────────────
+# ── python ───────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .pytest_cache/
 
-# ── os / editor ────────────────────────────────────────────────────────────
+# ── os / editor ──────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -12,25 +12,39 @@ export type Action = "idle" | "reach";
 
 export const Character: React.FC<{
   action?: Action;
+  /** Frame (local or composition-global) when the current action starts. */
+  actionStartFrame?: number;
   x?: number;
   y?: number;
   scale?: number;
   /** RMS envelope value 0..1 for this frame, drives the mouth. 0 keeps it shut. */
   mouthOpen?: number;
-}> = ({ action = "idle", x = 300, y = 700, scale = 1, mouthOpen = 0 }) => {
+}> = ({
+  action = "idle",
+  actionStartFrame = 0,
+  x = 300,
+  y = 700,
+  scale = 1,
+  mouthOpen = 0,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
   // idle: a slow breath. Two frames of motion, so the cut never feels frozen.
-  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 4;  // reach: the arm travels once, over 0.8 s, starting 1 s in.
+  const breath = Math.sin((frame / fps) * Math.PI * 0.8) * 4;
+
+  // reach: the arm travels once, over 0.8 s, starting 1 s after actionStartFrame.
   // Expressed in seconds-times-fps so a frame-rate change (D3) does not silently
   // turn a 0.8 s move into a different one.
-  const reachStart = Math.round(1 * fps);
+  const reachStart = actionStartFrame + Math.round(1 * fps);
   const reachEnd = reachStart + Math.round(0.8 * fps);
-  const reach = action === "reach" ? interpolate(frame, [reachStart, reachEnd], [0, -70], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  }) : 0;
+  const reach =
+    action === "reach"
+      ? interpolate(frame, [reachStart, reachEnd], [0, -70], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
 
   return (
     <g transform={`translate(${x} ${y + breath}) scale(${scale})`}>

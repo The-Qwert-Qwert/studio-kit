@@ -4,12 +4,20 @@
   "chapter": "ch01",
   "language": "<LANGUAGE>",
   "character": "<main character>",
-  "targetDurationSec": 15,
   "episodes": [
     {
-      "id": "ep01",
+      "episode": "slice",
+      "title": "<episode title>",
+      "targetDurationSec": 15,
       "lines": [
-        { "id": "L01", "speaker": "narrator", "text": "<the line>", "in": 5.4, "dur": 5.0, "set": "<set-id>" }
+        {
+          "id": "L01",
+          "speaker": "narrator",
+          "text": "<the line>",
+          "in": 5.4,
+          "dur": 5.0,
+          "set": "<set-id>"
+        }
       ]
     }
   ]

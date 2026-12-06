@@ -5,28 +5,14 @@ Reads a script.json, speaks every line with the locked voice, normalises
 loudness, writes an RMS envelope per line for the mouth animation, and records
 a cache key so a later config change can never silently re-perform a line.
 
-    GEMINI_API_KEY="$(cat '<vault path>')" python3 tools/tts.py \
+    GEMINI_API_KEY="..." python3 tools/tts.py \
         --script projects/ep01/script.json \
-        --out projects/ep01/audio
+        --out projects/ep01/audio \
+        --target-sec 30
 
-Why this exists rather than clicking a web tool: the voice is decided, so the
-work is repetition. This also enforces the one thing the API will not: the API
-is **not deterministic**. Measured on 2026-12-04, the same text with the same
-voice and style gave 5.13 s and 6.14 s on two calls, with a sample correlation
-near zero — two different performances. So a voice-over is an artifact, not a
-rebuildable render: generated audio is kept, and a line is only re-performed on
-purpose (--rebuild-stale).
-
-script.json shape (id/text/speaker required; speaker = a role name):
-
-    {"lines": [
-      {"id": "L01", "speaker": "narrator", "text": "..."},
-      {"id": "L02", "speaker": "boy", "text": "..."}
-    ]}
-
-Outputs per line:  <out>/<id>.wav        -16 LUFS, 24 kHz mono, role gain applied
-                   <out>/<id>.env.json   RMS envelope, 20 ms frames
-                   <out>/manifest.json   durations, words, wpm, cache keys
+Supports both canonical chapter/episode script.json (`episodes[].lines`) and
+flat `{"lines": [...]}`. Pass `--episode ep01` to process one episode from a
+multi-episode script.json.
 """
 
 import argparse
@@ -36,6 +22,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -46,6 +33,10 @@ import wave
 FRAME_MS = 20
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 
 def die(msg):
     print(f"error: {msg}", file=sys.stderr)
@@ -55,23 +46,40 @@ def die(msg):
 def sha1(*parts):
     h = hashlib.sha1()
     for p in parts:
-        h.update(str(p).encode())
+        h.update(str(p).encode("utf-8"))
         h.update(b"\x1f")
     return h.hexdigest()
 
 
 def load_json(path):
+    if not os.path.exists(path):
+        die(f"missing file: {path}")
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-def role_for(cfg, name):
-    """Resolve a script speaker to {voice, style, pitch, gain_db}.
+def extract_lines(script, episode_filter=None):
+    if isinstance(script, list):
+        return script
+    if isinstance(script, dict):
+        if "episodes" in script:
+            lines = []
+            for ep in script.get("episodes") or []:
+                ep_id = ep.get("episode") or ep.get("id")
+                if episode_filter and ep_id != episode_filter:
+                    continue
+                for line in ep.get("lines") or []:
+                    lines.append(line)
+            if episode_filter and not lines:
+                die(f"episode '{episode_filter}' not found or has no lines")
+            return lines
+        if "lines" in script:
+            return script["lines"]
+    return []
 
-    Roles inherit `base`; an empty role means 'identical to every other line',
-    which is the locked setting. Anything a role overrides shows up in the
-    cache key, so it can never drift in unnoticed.
-    """
+
+def role_for(cfg, name):
+    """Resolve a script speaker to {voice, style, pitch, gain_db}."""
     roles = cfg["roles"]
     fb = cfg.get("fallback_role") or next(iter(roles))
     if name not in roles:
@@ -96,7 +104,7 @@ def synth(text, style, voice, model, endpoint, key, retries=4):
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": voice}]},
     }
-    data = json.dumps(body).encode()
+    data = json.dumps(body).encode("utf-8")
     payload = None
     for attempt in range(retries):
         req = urllib.request.Request(
@@ -174,6 +182,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--episode", default=None,
+                    help="filter a single episode id (e.g. ep01) from a chapter script.json")
     ap.add_argument("--config", default=os.path.join(HERE, "voice.config.json"))
     ap.add_argument("--force", action="store_true",
                     help="re-perform every line (changes the performance; use sparingly)")
@@ -184,12 +194,15 @@ def main():
                     help="episode runtime in seconds, only for the coverage report")
     args = ap.parse_args()
 
+    if not os.path.exists(args.config):
+        die(f"{args.config} not found; copy tools/voice.config.template.json, pick a voice, and lock it")
+
     cfg = load_json(args.config)
     if not cfg.get("locked"):
         die("voice.config.json is not marked locked; refusing to build a voice-over on an unlocked voice")
 
     script = load_json(args.script)
-    lines = script.get("lines") or script
+    lines = extract_lines(script, args.episode)
     if not isinstance(lines, list) or not lines:
         die("script has no lines")
     bad = [l for l in lines if not l.get("id") or not l.get("text")]
@@ -215,8 +228,8 @@ def main():
         wav = os.path.join(args.out, f"{l['id']}.wav")
         exists = os.path.exists(wav)
         old_key = prev.get(l["id"], {}).get("cache_key")
-        stale = exists and old_key and old_key != key
-        unverified = exists and not old_key
+        stale = bool(exists and old_key and old_key != key)
+        unverified = bool(exists and not old_key)
         perform = args.force or not exists or (stale and args.rebuild_stale)
         plan.append({**l, "role_name": role_name, "role": role, "cache_key": key,
                      "exists": exists, "stale": stale, "unverified": unverified,
@@ -240,9 +253,12 @@ def main():
         return
 
     todo = [p for p in plan if p["perform"]]
-    if todo and not os.environ.get("GEMINI_API_KEY"):
-        die("GEMINI_API_KEY is not set. Read it from the vault into the command's "
-            "environment; never echo it.")
+    if todo:
+        if not shutil.which("ffmpeg"):
+            die("ffmpeg is required by tts.py to normalise WAV loudness/sample rate; install ffmpeg first")
+        if not os.environ.get("GEMINI_API_KEY"):
+            die("GEMINI_API_KEY is not set. Read it from the vault into the command's "
+                "environment; never echo it.")
 
     interval = cfg["rate_limit"]["min_interval_sec"]
     last = 0.0
@@ -301,8 +317,8 @@ def main():
         r["sec"] += x["duration_sec"]
         r["words"] += x["words"]
     for r, v in by_role.items():
-        print(f"  {r}: {v['lines']} lines, {v['sec']:.1f}s, {v['words']} words, "
-              f"{v['words'] / v['sec'] * 60:.0f} wpm")
+        wpm_str = f"{v['words'] / v['sec'] * 60:.0f} wpm" if v["sec"] else "n/a wpm"
+        print(f"  {r}: {v['lines']} lines, {v['sec']:.1f}s, {v['words']} words, {wpm_str}")
 
     print(f"\n{words} words, {total:.1f}s of speech at {manifest['episode_wpm']} wpm")
     if args.target_sec:
