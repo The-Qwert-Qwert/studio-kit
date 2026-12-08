@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { AccentProp, SafeGuides, Set, Subtitle } from "./Layers";
 import { Character } from "./Character";
 import { PALETTE } from "../theme";
@@ -34,7 +34,13 @@ export const Slice: React.FC = () => {
             viewBox="0 0 1080 1920"
             style={{ position: "absolute", inset: 0, zIndex: 2 }}
           >
-            <Character action={frame > 168 ? "reach" : "idle"} x={380} y={940} scale={1.05} />
+            {frame < 120 ? (
+              <Character action="idle" x={380} y={940} scale={1.05} />
+            ) : (
+              <Sequence from={120} durationInFrames={240} layout="none">
+                <Character action="reach" x={380} y={940} scale={1.05} />
+              </Sequence>
+            )}
           </svg>
           <AccentProp />
         </Set>
@@ -42,7 +48,7 @@ export const Slice: React.FC = () => {
 
       {SHOTS.map((shot) => (
         <Sequence key={shot.id} from={shot.from} durationInFrames={shot.duration} name={shot.id}>
-          <ShotOverlay line={shot.line} shotStart={shot.from} />
+          <ShotOverlay line={shot.line} />
         </Sequence>
       ))}
 
@@ -53,10 +59,12 @@ export const Slice: React.FC = () => {
 
 // Subtitle lives inside its shot, so it can never cross a cut. In the real
 // pipeline the in/out comes from the measured audio, not from a fixed fade.
-const ShotOverlay: React.FC<{ line: string; shotStart: number }> = ({ line, shotStart }) => {
+const ShotOverlay: React.FC<{ line: string }> = ({ line }) => {
   const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
   if (!line) return null;
-  const opacity = interpolate(frame, [0, 8, 150, 158], [0, 1, 1, 0], {
+  const fadeOutStart = Math.max(8, durationInFrames - 8);
+  const opacity = interpolate(frame, [0, 8, fadeOutStart, durationInFrames], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

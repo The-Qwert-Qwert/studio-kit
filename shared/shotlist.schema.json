@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://studio.local/schemas/shotlist.schema.json",
   "title": "Studio Shotlist (2D)",
-  "description": "The timing contract between the Director (author) and the Animator (consumer). A shot is a time window over an ordered layer stack; motion is a transform on that stack, not a camera rig. The director signs this file; the animator does not start before the signature.",
+  "description": "The timing contract between the Director (author) and the Animator (consumer). A shot is a time window over an ordered layer stack; motion is a transform on that stack, not a camera rig. Executed with D3 (24 fps) and D5 (one visible light source per frame, faceless monochrome cast).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -34,8 +34,8 @@
     },
     "fps": {
       "type": "integer",
-      "minimum": 12,
-      "maximum": 60
+      "const": 24,
+      "description": "Locked at 24 fps everywhere (DECISIONS.md D3)."
     },
     "width": {
       "type": "integer",
@@ -51,17 +51,11 @@
       "description": "Total runtime. Must equal the sum of shot durations; the checker fails otherwise."
     },
     "signedBy": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": ["string", "null"],
       "description": "Director's sign-off. null means unsigned, and the animator must not start."
     },
     "signedOn": {
-      "type": [
-        "string",
-        "null"
-      ]
+      "type": ["string", "null"]
     },
     "shots": {
       "type": "array",
@@ -73,8 +67,10 @@
           "id",
           "in",
           "dur",
+          "set",
           "framing",
           "layers",
+          "lightSource",
           "intent"
         ],
         "properties": {
@@ -85,20 +81,21 @@
           "in": {
             "type": "number",
             "minimum": 0,
-            "description": "Start time in seconds, MM:SS.mmm in prose."
+            "description": "Start time in seconds."
           },
           "dur": {
             "type": "number",
             "minimum": 1.5,
             "description": "Below 1.5 s a 2D cut reads as a flash, not a shot."
           },
+          "set": {
+            "type": "string",
+            "enum": ["gang", "warung", "front_room", "back_room", "road"],
+            "description": "Locked set id for this shot (matches script.schema.json)."
+          },
           "framing": {
-            "enum": [
-              "wide",
-              "medium",
-              "close",
-              "insert"
-            ]
+            "type": "string",
+            "enum": ["wide", "medium", "close", "insert"]
           },
           "layers": {
             "type": "array",
@@ -110,52 +107,39 @@
             "description": "Back to front. Layer ids from shared/style-guide.md."
           },
           "action": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Must exist in the animator's action library."
           },
           "expression": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"],
+            "description": "Deprecated per D5 (faceless cast); omit or leave null."
+          },
+          "lightSource": {
+            "type": "string",
+            "enum": ["hangingLamp", "keroseneLamp", "torch", "streetlamp", "window", "none"],
+            "description": "The one visible light source per frame (D5)."
           },
           "accentProp": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "One per shot at most, and it must clear the platform UI."
+            "type": ["string", "null"],
+            "description": "Optional story object / light carrier; must clear platform UI."
+          },
+          "audioIn": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Optional absolute seconds anchor when the VO line .wav starts."
           },
           "subtitle": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "additionalProperties": false,
-            "required": [
-              "in",
-              "out"
-            ],
+            "required": ["in", "out"],
             "properties": {
-              "in": {
-                "type": "number",
-                "minimum": 0
-              },
-              "out": {
-                "type": "number",
-                "minimum": 0
-              }
+              "in": { "type": "number", "minimum": 0 },
+              "out": { "type": "number", "minimum": 0 }
             },
             "description": "Absolute seconds. Must sit inside its own shot; a subtitle never crosses a cut."
           },
           "lineId": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Script line this shot carries, e.g. L02."
           },
           "intent": {

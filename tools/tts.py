@@ -1,32 +1,14 @@
 #!/usr/bin/env python3
-"""Batch voice-over for a studio series.
+"""Batch voice-over for a studio series (local TTS per D11, or cloud fallback).
 
-Reads a script.json, speaks every line with the locked voice, normalises
-loudness, writes an RMS envelope per line for the mouth animation, and records
-a cache key so a later config change can never silently re-perform a line.
+Reads a script.json (chapter format with episodes[].lines matching
+shared/script.schema.json, or flat {"lines": [...]}), speaks every line with
+the locked voice, normalises loudness (-16 LUFS, 24 kHz mono), and writes
+durations + cache keys so a line is never silently re-performed.
 
-    GEMINI_API_KEY="$(cat '<vault path>')" python3 tools/tts.py \
-        --script projects/ep01/script.json \
-        --out projects/ep01/audio
-
-Why this exists rather than clicking a web tool: the voice is decided, so the
-work is repetition. This also enforces the one thing the API will not: the API
-is **not deterministic**. Measured on 2026-12-04, the same text with the same
-voice and style gave 5.13 s and 6.14 s on two calls, with a sample correlation
-near zero — two different performances. So a voice-over is an artifact, not a
-rebuildable render: generated audio is kept, and a line is only re-performed on
-purpose (--rebuild-stale).
-
-script.json shape (id/text/speaker required; speaker = a role name):
-
-    {"lines": [
-      {"id": "L01", "speaker": "narrator", "text": "..."},
-      {"id": "L02", "speaker": "boy", "text": "..."}
-    ]}
-
-Outputs per line:  <out>/<id>.wav        -16 LUFS, 24 kHz mono, role gain applied
-                   <out>/<id>.env.json   RMS envelope, 20 ms frames
-                   <out>/manifest.json   durations, words, wpm, cache keys
+Usage:
+    python3 tools/tts.py --script projects/ep01/script.json --out projects/ep01/audio
+    python3 tools/tts.py --script projects/ch01/script.json --out projects/ch01/audio --episode ep01
 """
 
 import argparse
@@ -34,8 +16,11 @@ import array
 import base64
 import hashlib
 import json
+import math
 import os
 import re
+import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -65,14 +50,34 @@ def load_json(path):
         return json.load(f)
 
 
-def role_for(cfg, name):
-    """Resolve a script speaker to {voice, style, pitch, gain_db}.
+def extract_lines(script, episode_filter=None):
+    """Support both chapter scripts (episodes[].lines) and flat scripts."""
+    if isinstance(script, list):
+        return script
+    if isinstance(script, dict) and isinstance(script.get("episodes"), list):
+        collected = []
+        available = []
+        for ep in script["episodes"]:
+            ep_id = ep.get("episode") or ep.get("id")
+            available.append(ep_id)
+            if episode_filter and ep_id != episode_filter:
+                continue
+            for line in ep.get("lines", []):
+                item = dict(line)
+                if ep_id and "episode" not in item:
+                    item["episode"] = ep_id
+                collected.append(item)
+        if episode_filter and episode_filter not in available:
+            die(f"episode '{episode_filter}' not found (available: {', '.join(map(str, available))})")
+        return collected
+    if isinstance(script, dict) and isinstance(script.get("lines"), list):
+        return script["lines"]
+    return []
 
-    Roles inherit `base`; an empty role means 'identical to every other line',
-    which is the locked setting. Anything a role overrides shows up in the
-    cache key, so it can never drift in unnoticed.
-    """
-    roles = cfg["roles"]
+
+def role_for(cfg, name):
+    """Resolve a script speaker to {voice, style, pitch, gain_db}."""
+    roles = cfg.get("roles") or {"narrator": {}}
     fb = cfg.get("fallback_role") or next(iter(roles))
     if name not in roles:
         print(f"  warn: speaker '{name}' is not a role; using '{fb}'")
@@ -82,7 +87,19 @@ def role_for(cfg, name):
     return name, merged
 
 
-def synth(text, style, voice, model, endpoint, key, retries=4):
+def synth_local_cmd(text, style, voice, cmd_template, raw_out):
+    if not cmd_template:
+        die("backend is 'local_cmd' but 'local_cmd' is empty in voice.config.json")
+    parts = [
+        part.format(text=text, style=style, voice=voice, out=raw_out)
+        for part in shlex.split(cmd_template)
+    ]
+    subprocess.run(parts, check=True)
+    if not os.path.exists(raw_out):
+        die(f"local_cmd finished without writing {raw_out}")
+
+
+def synth_gemini(text, style, voice, model, endpoint, key, raw_out, retries=4):
     body = {
         "model": model,
         "input": [{
@@ -131,11 +148,11 @@ def synth(text, style, voice, model, endpoint, key, retries=4):
                 audio = base64.b64decode(c["data"])
     if not audio:
         die(f"no audio in response: {json.dumps(payload)[:300]}")
-    return audio
+    with open(raw_out, "wb") as f:
+        f.write(audio)
 
 
 def normalise(src, dst, loud, pitch=1.0, gain_db=0.0):
-    """Loudness first, then the role's relative gain, so the gain survives."""
     chain = []
     if abs(pitch - 1.0) > 1e-6:
         chain.append(f"rubberband=pitch={pitch:.5f}:formant=preserved")
@@ -166,30 +183,35 @@ def envelope(wav_path, frame_ms=FRAME_MS):
     peak = max(out) if out else 1.0
     if peak > 0:
         out = [v / peak for v in out]
-    return {"frame_ms": frame_ms, "duration_sec": round(n / rate, 3),
-            "rms": [round(v, 4) for v in out]}
+    dur = round(n / rate, 3)
+    return {
+        "frame_ms": frame_ms,
+        "duration_sec": dur,
+        "frames_24fps": math.ceil(dur * 24),
+        "rms": [round(v, 4) for v in out],
+    }
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--episode", default=None, help="optional episode id (e.g. ep01)")
     ap.add_argument("--config", default=os.path.join(HERE, "voice.config.json"))
-    ap.add_argument("--force", action="store_true",
-                    help="re-perform every line (changes the performance; use sparingly)")
-    ap.add_argument("--rebuild-stale", action="store_true",
-                    help="re-perform lines whose text, voice, style or pitch changed")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--rebuild-stale", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--target-sec", type=float, default=None,
-                    help="episode runtime in seconds, only for the coverage report")
+    ap.add_argument("--target-sec", type=float, default=None)
     args = ap.parse_args()
 
     cfg = load_json(args.config)
     if not cfg.get("locked"):
-        die("voice.config.json is not marked locked; refusing to build a voice-over on an unlocked voice")
+        die("voice.config.json is not marked locked; refusing to generate VO on an unlocked voice")
+
+    backend = cfg.get("backend") or ("gemini" if "gemini" in cfg.get("engine", "").lower() else "local_cmd")
 
     script = load_json(args.script)
-    lines = script.get("lines") or script
+    lines = extract_lines(script, episode_filter=args.episode)
     if not isinstance(lines, list) or not lines:
         die("script has no lines")
     bad = [l for l in lines if not l.get("id") or not l.get("text")]
@@ -209,9 +231,9 @@ def main():
 
     plan = []
     for l in lines:
-        role_name, role = role_for(cfg, l.get("speaker", ""))
-        key = sha1(role.get("voice", cfg["voice"]), role["style"],
-                   role.get("pitch", 1.0), l["text"])
+        role_name, role = role_for(cfg, l.get("speaker", "narrator"))
+        key = sha1(cfg.get("engine", ""), role.get("voice", cfg["voice"]),
+                   role["style"], role.get("pitch", 1.0), l["text"])
         wav = os.path.join(args.out, f"{l['id']}.wav")
         exists = os.path.exists(wav)
         old_key = prev.get(l["id"], {}).get("cache_key")
@@ -224,45 +246,50 @@ def main():
 
     n_unverified = sum(1 for p in plan if p["unverified"])
     if n_unverified:
-        print(f"  warn: {n_unverified} line(s) have audio but no cache key (built before the "
-              f"manifest existed). Assuming they match the current config; --force re-performs them.")
+        print(f"  warn: {n_unverified} line(s) have audio without a cache key; assuming match.")
     n_stale = sum(1 for p in plan if p["stale"] and not p["perform"])
     n_perform = sum(1 for p in plan if p["perform"])
     print(f"{len(plan)} lines | {n_perform} to perform | {len(plan) - n_perform - n_stale} cached | {n_stale} stale")
-    if n_stale:
-        print(f"  {n_stale} line(s) changed in the script or the voice config but already have audio.")
-        print("  Keeping the existing performance. Re-perform them with --rebuild-stale.")
-        print("  (The API is non-deterministic: re-performing a cached line changes how it sounds.)")
+
     if args.dry_run:
         for p in plan:
             if p["perform"]:
-                print(f"  would perform {p['id']} ({p['role_name']})")
+                ep_tag = f" [{p['episode']}]" if p.get("episode") else ""
+                print(f"  would perform {p['id']}{ep_tag} ({p['role_name']}, backend={backend})")
         return
 
     todo = [p for p in plan if p["perform"]]
-    if todo and not os.environ.get("GEMINI_API_KEY"):
-        die("GEMINI_API_KEY is not set. Read it from the vault into the command's "
-            "environment; never echo it.")
+    if todo:
+        if not shutil.which("ffmpeg"):
+            die("ffmpeg is required on PATH to normalise VO audio (-16 LUFS, 24 kHz mono)")
+        if backend == "gemini" and not os.environ.get("GEMINI_API_KEY"):
+            die("GEMINI_API_KEY is not set for gemini backend.")
 
-    interval = cfg["rate_limit"]["min_interval_sec"]
+    interval = cfg.get("rate_limit", {}).get("min_interval_sec", 0)
     last = 0.0
     for p in todo:
-        gap = interval - (time.time() - last)
-        if gap > 0:
-            print(f"  rate limiter: waiting {gap:.0f}s")
-            time.sleep(gap)
+        if interval > 0 and last > 0:
+            gap = interval - (time.time() - last)
+            if gap > 0:
+                print(f"  rate limiter: waiting {gap:.0f}s")
+                time.sleep(gap)
         role = p["role"]
-        audio = synth(p["text"], role["style"], role.get("voice", cfg["voice"]),
-                      cfg["engine"], cfg["endpoint"], os.environ["GEMINI_API_KEY"])
+        voice = role.get("voice", cfg["voice"])
         raw = os.path.join(args.out, "raw", f"{p['id']}.wav")
-        with open(raw, "wb") as f:
-            f.write(audio)
+        if backend == "local_cmd":
+            synth_local_cmd(p["text"], role["style"], voice, cfg.get("local_cmd", ""), raw)
+        elif backend == "gemini":
+            synth_gemini(p["text"], role["style"], voice, cfg["engine"],
+                         cfg["endpoint"], os.environ["GEMINI_API_KEY"], raw)
+        else:
+            die(f"unsupported backend '{backend}' (expected 'local_cmd' or 'gemini')")
+
         normalise(raw, os.path.join(args.out, f"{p['id']}.wav"), cfg["loudness"],
                   role.get("pitch", 1.0), role.get("gain_db", 0.0))
         last = time.time()
-        print(f"  {p['id']} [{p['role_name']}]: {len(audio)} bytes")
+        print(f"  {p['id']} [{p['role_name']}]: {os.path.getsize(raw)} bytes")
 
-    manifest = {"voice": cfg["voice"], "engine": cfg["engine"], "lines": []}
+    manifest = {"voice": cfg["voice"], "engine": cfg["engine"], "backend": backend, "lines": []}
     for p in plan:
         wav = os.path.join(args.out, f"{p['id']}.wav")
         if not os.path.exists(wav):
@@ -272,21 +299,26 @@ def main():
             json.dump(env, f)
         words = len(p["text"].split())
         dur = env["duration_sec"]
-        manifest["lines"].append({
+        entry = {
             "id": p["id"],
             "role": p["role_name"],
             "text": p["text"],
             "duration_sec": dur,
+            "frames_24fps": env["frames_24fps"],
             "words": words,
             "wpm": round(words / dur * 60, 1) if dur else None,
             "chars": len(p["text"]),
             "cache_key": p["cache_key"],
             "performed": p["perform"],
-        })
+        }
+        if p.get("episode"):
+            entry["episode"] = p["episode"]
+        manifest["lines"].append(entry)
 
-    total = sum(x["duration_sec"] for x in manifest["lines"])
+    total = round(sum(x["duration_sec"] for x in manifest["lines"]), 3)
     words = sum(x["words"] for x in manifest["lines"])
-    manifest["total_speech_sec"] = round(total, 2)
+    manifest["total_speech_sec"] = total
+    manifest["total_frames_24fps"] = math.ceil(total * 24)
     manifest["total_words"] = words
     manifest["episode_wpm"] = round(words / total * 60, 1) if total else None
     if args.target_sec:
@@ -294,21 +326,7 @@ def main():
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
 
-    by_role = {}
-    for x in manifest["lines"]:
-        r = by_role.setdefault(x["role"], {"lines": 0, "sec": 0.0, "words": 0})
-        r["lines"] += 1
-        r["sec"] += x["duration_sec"]
-        r["words"] += x["words"]
-    for r, v in by_role.items():
-        print(f"  {r}: {v['lines']} lines, {v['sec']:.1f}s, {v['words']} words, "
-              f"{v['words'] / v['sec'] * 60:.0f} wpm")
-
-    print(f"\n{words} words, {total:.1f}s of speech at {manifest['episode_wpm']} wpm")
-    if args.target_sec:
-        print(f"coverage of a {args.target_sec:.0f}s episode: "
-              f"{manifest['coverage_of_target'] * 100:.0f}% "
-              f"({'fits' if manifest['coverage_of_target'] <= 0.82 else 'TOO DENSE — trim lines or lengthen shots'})")
+    print(f"\n{words} words, {total:.3f}s ({manifest['total_frames_24fps']} frames @ 24fps) at {manifest['episode_wpm']} wpm")
     print(f"manifest: {manifest_path}")
 
 

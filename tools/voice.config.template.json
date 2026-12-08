@@ -1,31 +1,25 @@
 {
-  "_comment": "Voice for the series. Copy to tools/voice.config.json and fill it. ONE voice, ONE performance setting, used for narrator and characters alike unless a second is chosen on purpose. Change only by the owner, or by the animator with a note in shared/tech-notes.md. tts.py refuses to run while \"locked\" is false.",
+  "_comment": "Voice for the series. Copy to tools/voice.config.json and fill it after the 5-line Bahasa listening test (D11). ONE voice, ONE performance setting, narrator only (D2, D9). tts.py refuses to run while locked is false.",
   "locked": false,
   "locked_on": "<YYYY-MM-DD>",
-  "engine": "<tts engine, e.g. gemini-3.8-flash-tts>",
-  "endpoint": "<provider endpoint>",
+  "backend": "local_cmd",
+  "engine": "<local model id, e.g. alkhrzmy/qwen3-tts-0.6b-indonesian>",
+  "local_cmd": "<CLI command template with {text} {voice} {out}, e.g. python3 tools/local_tts_runner.py --voice {voice} --text {text} --out {out}>",
+  "endpoint": "",
   "voice": "<voice id>",
+  "target_wpm": 120,
   "loudness": { "i": -16, "tp": -1.5, "lra": 11 },
-  "rate_limit": { "requests_per_minute": 3, "min_interval_sec": 21 },
+  "rate_limit": { "requests_per_minute": 0, "min_interval_sec": 0 },
 
   "base": {
     "voice": "<voice id>",
-    "style": "<one sentence that describes the performance, not the mood: who is talking, to whom, how fast, how much energy>",
+    "style": "Indonesian third-person narrator, flat plain witness register, steady pacing",
     "pitch": 1.0,
     "gain_db": 0.0
   },
 
   "roles": {
-    "narrator": {},
-    "<character>": {}
+    "narrator": {}
   },
-  "fallback_role": "<character>",
-
-  "_consistency_rules": [
-    "Every line uses base.style. No per-line or per-role style strings: the style annotation is both a speed control and a register change, and it is the fastest way to make the voice sound like a different person halfway through an episode.",
-    "Roles exist for the shot list, not for the voice: the lip-flap rule needs to know whether a line is spoken by the on-screen character (mouth moves) or narrated (mouth shut). Nothing else changes.",
-    "The API is not deterministic. The same text with the same settings produces different durations on two calls, so consistency comes from keeping the audio, never from re-requesting it. A line is performed once.",
-    "If a role must be tellable apart by ear alone, the knob is a small pitch delta on that role (about +1 semitone), formant preserved. Off by default, because a pitch jump reads as a second actor.",
-    "Mix-level separation belongs to the final mix, not to this tool: narration dry and on top, dialogue sitting slightly inside the room."
-  ]
+  "fallback_role": "narrator"
 }
