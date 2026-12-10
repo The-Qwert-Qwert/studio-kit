@@ -1,7 +1,7 @@
 # Shot List & Visual Treatment — KAMPUNG KOSONG ep01 "Kunci"
 
 - **Owner:** Director (`Kade`)
-- **Status:** Draft for Stage 4 buildability review (`signedBy: null` in `shotlist.json` until the generation side confirms sets, actions, and layers are buildable; Director signs before merge into `ch01/ep01` per `WORKFLOW.md` and `COLLAB.md`)
+- **Status:** **SIGNED** — Director (`Kade`), `2026-12-10` (`signedBy: "Kade"`, `signedOn: "2026-12-10"` in `shotlist.json`; signed for iteration 1 per owner instruction, open on PR #8 for `@sooyoungie` buildability review before merge into `ch01/ep01`)
 - **Date:** 2026-12-10
 - **Source artefacts:**
   - Frozen script: `projects/ep01/script.json` + `projects/ep01/script.md` (director freeze `608d2d9`, 8 lines, 57 words)
