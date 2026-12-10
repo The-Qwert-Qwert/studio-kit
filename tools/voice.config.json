@@ -1,0 +1,24 @@
+{
+  "locked": true,
+  "locked_on": "2026-12-10",
+  "backend": "local_cmd",
+  "engine": "neugi-com/swarai",
+  "local_cmd": "python3 tools/local_tts_swarai.py --speaker {voice} --text {text} --out {out}",
+  "endpoint": "",
+  "voice": "swarai",
+  "target_wpm": 131,
+  "loudness": { "i": -16, "tp": -1.5, "lra": 11 },
+  "rate_limit": { "requests_per_minute": 0, "min_interval_sec": 0 },
+
+  "base": {
+    "voice": "swarai",
+    "style": "Indonesian third-person narrator, flat plain witness register, steady pacing",
+    "pitch": 1.0,
+    "gain_db": 0.0
+  },
+
+  "roles": {
+    "narrator": {}
+  },
+  "fallback_role": "narrator"
+}
