@@ -6,7 +6,7 @@ Series scope is `BRIEF.md` (locked). This file is the only place an episode's ow
 | Decision | Value |
 | --- | --- |
 | Episode / chapter | `ep01` / `ch01` — **"Kunci"** (the key ring) |
-| Target runtime | **30 s** (D4: band 25–40 s, hard cap 45 s). The exact value is whatever the measured VO totals, written back here before the shot list opens — it is not chosen before the audio exists |
+| Target runtime | **33.000 s** — 792 frames @ 24 fps (D4: band 25–40 s, hard cap 45 s). Measured VO speech total: **26.400 s** across 8 lines (L01–L08, `audio/manifest.json`, `vo-status.py` 8/8, 0 remaining). The remaining 6.600 s is inter-shot silence and holds. Filled in from the measured audio before the shot list opened, not chosen in advance |
 | Story job | Test **rule 1** and hand Iyan his second prop: answering by object is how you become the object. The audience should finish able to say the rule back in one sentence |
 | Cast on screen | **Iyan** (torch, then the key ring) and ***yang bawa sapu*** (broom). Two figures, nobody else. No other name may appear in the script |
 | Sets | **road in front of the house** (arrival, night) and **back room** (the rows of objects, the turn). Two of the five; the gang, warung and front room are not built for this episode |
