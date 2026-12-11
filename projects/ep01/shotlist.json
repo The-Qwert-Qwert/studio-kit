@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "series": "KAMPUNG KOSONG",
+  "chapter": "ch01",
+  "episode": "ep01",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "runtimeSec": 33.0,
+  "signedBy": "Kade",
+  "signedOn": "2026-12-10",
+  "shots": [
+    {
+      "id": "S01",
+      "in": 0.0,
+      "dur": 5.5,
+      "set": "road",
+      "framing": "wide",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "walk",
+      "lightSource": "torch",
+      "accentProp": "torch",
+      "audioIn": 0.5,
+      "subtitle": {
+        "in": 0.5,
+        "out": 5.0
+      },
+      "lineId": "L01",
+      "intent": "Isolate Iyan on the wet kampung road at night; the torch cone finds the wooden gate while L01 states his want to collect his grandmother's things."
+    },
+    {
+      "id": "S02",
+      "in": 5.5,
+      "dur": 5.5,
+      "set": "back_room",
+      "framing": "wide",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "set_down",
+      "lightSource": "hangingLamp",
+      "accentProp": "broom",
+      "audioIn": 5.875,
+      "subtitle": {
+        "in": 5.875,
+        "out": 10.5
+      },
+      "lineId": "L02",
+      "intent": "Block the back-room doorway with the wordless warning: yang bawa sapu leans the broom bristles-down, handle level across the threshold and walks off-frame without turning back as Iyan arrives at the edge."
+    },
+    {
+      "id": "S03",
+      "in": 11.0,
+      "dur": 4.0,
+      "set": "back_room",
+      "framing": "medium",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "lift",
+      "lightSource": "hangingLamp",
+      "accentProp": "broom",
+      "audioIn": 11.75,
+      "subtitle": {
+        "in": 11.75,
+        "out": 14.5
+      },
+      "lineId": "L03",
+      "intent": "Carry Iyan's choice: in 0.75 s of silence he lifts the warning broom aside and sets it clear of the jamb, then L03 lands late as he crosses the threshold."
+    },
+    {
+      "id": "S04",
+      "in": 15.0,
+      "dur": 3.0,
+      "set": "back_room",
+      "framing": "wide",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "idle",
+      "lightSource": "hangingLamp",
+      "accentProp": null,
+      "audioIn": 15.375,
+      "subtitle": {
+        "in": 15.375,
+        "out": 17.625
+      },
+      "lineId": "L04",
+      "intent": "Reveal the room's wrongness in one still frame: Iyan halts near the dark doorway while rows of villagers' everyday objects line the table and shelves under the single hanging lamp."
+    },
+    {
+      "id": "S05",
+      "in": 18.0,
+      "dur": 3.75,
+      "set": "back_room",
+      "framing": "medium",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "reach",
+      "lightSource": "hangingLamp",
+      "accentProp": null,
+      "audioIn": 18.25,
+      "subtitle": {
+        "in": 18.25,
+        "out": 21.5
+      },
+      "lineId": "L05",
+      "intent": "Escalate from clutter to dread: Iyan reaches toward the lived-in objects on the wooden table and halts short of touching them as L05 states they are still warm."
+    },
+    {
+      "id": "S06",
+      "in": 21.75,
+      "dur": 4.75,
+      "set": "back_room",
+      "framing": "medium",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "turn",
+      "lightSource": "hangingLamp",
+      "accentProp": "key_ring",
+      "audioIn": 22.0,
+      "subtitle": {
+        "in": 22.0,
+        "out": 26.25
+      },
+      "lineId": "L06",
+      "intent": "Set up recognition: Iyan turns from the table to the wall rail while a slow motivated push (1.00 to 1.05) guides the eye across nails one and two to his own key hanging on the third nail from the left."
+    },
+    {
+      "id": "S07",
+      "in": 26.5,
+      "dur": 2.5,
+      "set": "back_room",
+      "framing": "insert",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": null,
+      "lightSource": "hangingLamp",
+      "accentProp": "rusted_key",
+      "audioIn": 26.875,
+      "subtitle": {
+        "in": 26.875,
+        "out": 28.25
+      },
+      "lineId": "L07",
+      "intent": "Land the turn in detail: tight locked insert on the third nail from the left showing the rusted key under the visible bulb edge, holding 0.685 s in silence after L07."
+    },
+    {
+      "id": "S08",
+      "in": 29.0,
+      "dur": 4.0,
+      "set": "back_room",
+      "framing": "close",
+      "layers": [
+        "bg",
+        "set",
+        "light-spill",
+        "character",
+        "prop",
+        "light-source",
+        "subtitle"
+      ],
+      "action": "idle",
+      "lightSource": "hangingLamp",
+      "accentProp": "key_ring",
+      "audioIn": 29.375,
+      "subtitle": {
+        "in": 29.375,
+        "out": 32.5
+      },
+      "lineId": "L08",
+      "intent": "Close on recognition without a face: Iyan stands motionless holding his unlit torch and key ring in 0.375 s of silence, L08 drops Rule 1 flatly, and the frame holds 0.505 s in stillness."
+    }
+  ]
+}
