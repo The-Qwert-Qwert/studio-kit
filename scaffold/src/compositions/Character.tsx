@@ -11,7 +11,7 @@ import { PALETTE } from "../theme";
 // The action library is deliberately small: idle, reach, turn, sit, look.
 // "reach" is implemented; copy its shape for the rest.
 
-export type Action = "idle" | "reach";
+export type Action = "idle" | "reach" | "walk" | "set_down" | "lift" | "turn";
 
 export const Character: React.FC<{
   action?: Action;
@@ -44,8 +44,54 @@ export const Character: React.FC<{
         })
       : 0;
 
+  // walk: the character moves horizontally over 1.5 s, starting 2 s in.
+  const walkStart = Math.round(2 * fps);
+  const walkEnd = walkStart + Math.round(1.5 * fps);
+  const walk =
+    action === "walk"
+      ? interpolate(frame, [walkStart, walkEnd], [0, 100], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+
+  // set_down: the character bends down over 0.5 s, starting 3 s in.
+  const setDownStart = Math.round(3 * fps);
+  const setDownEnd = setDownStart + Math.round(0.5 * fps);
+  const setDown =
+    action === "set_down"
+      ? interpolate(frame, [setDownStart, setDownEnd], [0, -50], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+
+  // lift: the character lifts up over 0.5 s, starting 4 s in.
+  const liftStart = Math.round(4 * fps);
+  const liftEnd = liftStart + Math.round(0.5 * fps);
+  const lift =
+    action === "lift"
+      ? interpolate(frame, [liftStart, liftEnd], [0, 50], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+
+  // turn: the character turns 90 degrees over 1 s, starting 5 s in.
+  const turnStart = Math.round(5 * fps);
+  const turnEnd = turnStart + Math.round(1 * fps);
+  const turn =
+    action === "turn"
+      ? interpolate(frame, [turnStart, turnEnd], [0, Math.PI / 2], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+
   return (
-    <g transform={`translate(${x} ${y + breath}) scale(${scale})`}>
+    <g
+      transform={`translate(${x + walk} ${y + breath + setDown + lift}) scale(${scale}) rotate(${(turn * 180) / Math.PI})`}
+    >
       {/* legs: grounded silhouette standing on the room floor */}
       <path
         d="M -54 326 L -10 326 L -14 584 C -14 596 -52 596 -52 584 Z"
