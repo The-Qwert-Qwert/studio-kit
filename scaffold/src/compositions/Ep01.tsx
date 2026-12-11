@@ -13,6 +13,9 @@ export const Ep01: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
+  const walkDelta = interpolate(frame, [Math.round(1.5 * fps), Math.round(3.0 * fps)], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const torchX = 353 + walkDelta;
+
   return (
     <AbsoluteFill>
       <Sequence durationInFrames={132} from={0} name="S01-scene">
@@ -52,7 +55,7 @@ export const Ep01: React.FC = () => {
             <filter id="beam-soften">
               <feGaussianBlur stdDeviation="22" />
             </filter>
-            <linearGradient id="torch-cone" x1="352" y1="856" x2="980" y2="920" gradientUnits="userSpaceOnUse">
+            <linearGradient id="torch-cone" x1={torchX} y1="856" x2="980" y2="920" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor={PALETTE.accent} stopOpacity="0.55" />
               <stop offset="100%" stopColor={PALETTE.accent} stopOpacity="0" />
             </linearGradient>
@@ -61,7 +64,7 @@ export const Ep01: React.FC = () => {
               <stop offset="100%" stopColor={PALETTE.accent} stopOpacity="0" />
             </radialGradient>
           </defs>
-          <polygon points="352,856 980,660 980,1180" fill="url(#torch-cone)" filter="url(#beam-soften)" />
+          <polygon points={`${torchX},856 980,660 980,1180`} fill="url(#torch-cone)" filter="url(#beam-soften)" />
           <ellipse cx={860} cy={1040} rx={170} ry={110} fill="url(#torch-base)" />
         </svg>
 
@@ -72,17 +75,18 @@ export const Ep01: React.FC = () => {
           viewBox="0 0 1080 1920"
           style={{ position: "absolute", inset: 0, zIndex: 2 }}
         >
-          <Character action="walk" scale={0.85} x={240} y={600} />
-          {/* Simple tilted flashlight body */}
-          <g transform="translate(308 846) rotate(8)">
-            <rect x={0} y={-7} width={44} height={14} rx={3} fill={PALETTE.cast.ink} stroke={PALETTE.cast.paper} strokeWidth={2} />
-            <rect x={40} y={-10} width={10} height={20} rx={2} fill={PALETTE.cast.paper} />
-          </g>
+          <Character action="walk" scale={0.85} x={240} y={600}>
+            {/* Simple tilted flashlight body */}
+            <g transform="translate(83 290) rotate(8)">
+              <rect x={0} y={-7} width={44} height={14} rx={3} fill={PALETTE.cast.ink} stroke={PALETTE.cast.paper} strokeWidth={2} />
+              <rect x={40} y={-10} width={10} height={20} rx={2} fill={PALETTE.cast.paper} />
+            </g>
+          </Character>
         </svg>
 
         {/* zIndex 3: Torch Lens Glow */}
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none" }}>
-          <circle cx={358} cy={853} r={5} fill={PALETTE.accent} />
+          <circle cx={torchX} cy={853} r={5} fill={PALETTE.accent} />
         </svg>
       </Sequence>
 
