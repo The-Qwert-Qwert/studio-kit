@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Set, LightSource, Subtitle, SafeGuides } from "./Layers";
 import { Character } from "./Character";
 import { PALETTE } from "../theme";
@@ -9,6 +9,10 @@ const SHOTS = [
   { id: "S02", from: 132, duration: 132, line: "Yang bawa sapu menyandarkan sapunya melintang di pintu kamar belakang." }, // 5.5 s
   { id: "S03", from: 264, duration: 96, line: "Ia tidak tahu arti sapu di pintu itu." }, // 4 s
   { id: "S04", from: 360, duration: 72, line: "Kamar itu penuh barang warga." }, // 3 s
+  { id: "S05", from: 432, duration: 90, line: "Semuanya masih dipakai. Semuanya masih hangat." }, // 3.75 s
+  { id: "S06", from: 522, duration: 114, line: "Di dinding, di paku ketiga dari kiri, tergantung kuncinya sendiri." }, // 4.75 s
+  { id: "S07", from: 636, duration: 60, line: "Sudah berkarat." }, // 2.5 s
+  { id: "S08", from: 696, duration: 96, line: "Jangan jawab kalau dipanggil pakai barang, bukan nama." }, // 4 s
 ] as const;
 
 export const Ep01: React.FC = () => {
@@ -158,6 +162,149 @@ export const Ep01: React.FC = () => {
         </Set>
       </Sequence>
 
+
+      <Sequence durationInFrames={90} from={432} name="S05-scene">
+        {/* back_room medium: Iyan reaches toward the table, halts short of touching */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            {/* resting object on the tabletop: grandmother's folded cloth (world tones only) */}
+            <rect x={640} y={1160} width={90} height={26} rx={6} fill={PALETTE.world.deep} opacity={0.85} />
+            <rect x={655} y={1146} width={60} height={18} rx={6} fill={PALETTE.world.surface} />
+            <g transform="translate(430 780) scale(0.95)">
+              <Character action="reach" />
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      <Sequence durationInFrames={114} from={522} name="S06-scene">
+        {/* back_room medium: Iyan turns from the table to the wall rail, slow push 1.00 -> 1.05 */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            {/* wooden peg rail with four nails; nail 3 from the left holds his key */}
+            <rect x={330} y={700} width={460} height={22} fill={PALETTE.world.surface} />
+            {[0, 1, 2, 3].map((i) => (
+              <g key={i}>
+                <rect x={380 + i * 110} y={688} width={10} height={46} rx={3} fill={PALETTE.world.deep} />
+                {i === 2 && (
+                  <g transform={`translate(${380 + i * 110 + 5} 726)`}>
+                    <circle cx={0} cy={0} r={9} fill="none" stroke={PALETTE.world.deep} strokeWidth={5} />
+                    <rect x={-3} y={6} width={6} height={34} rx={2} fill={PALETTE.world.deep} />
+                  </g>
+                )}
+              </g>
+            ))}
+            <g transform="translate(360 820) scale(0.88)">
+              <Character action="turn">
+                {/* grandmother's key ring in hand */}
+                <circle cx={70} cy={300} r={16} fill="none" stroke={PALETTE.cast.paper} strokeWidth={5} />
+              </Character>
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      <Sequence durationInFrames={60} from={636} name="S07-scene">
+        {/* insert: tight on the rail, nails 1-3 countable, rusted key on nail 3 */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            {/* rail spans the frame; three nails countable from the left */}
+            <rect x={120} y={660} width={840} height={44} rx={4} fill={PALETTE.world.surface} />
+            <rect x={120} y={696} width={840} height={8} fill={PALETTE.world.deep} opacity={0.5} />
+            {[0, 1, 2].map((i) => (
+              <g key={i}>
+                <rect x={260 + i * 300} y={626} width={22} height={110} rx={6} fill={PALETTE.world.deep} />
+                {/* nail head glint: neutral paper, never accent */}
+                <circle cx={271 + i * 300} cy={640} r={5} fill={PALETTE.cast.paper} opacity={0.35} />
+              </g>
+            ))}
+            {/* rusted key hanging on nail 3 from the left (x=860) */}
+            <g transform="translate(871 736)">
+              <circle cx={0} cy={0} r={26} fill="none" stroke={PALETTE.world.deep} strokeWidth={13} />
+              <rect x={-9} y={20} width={18} height={110} rx={5} fill={PALETTE.world.deep} />
+              <rect x={-9} y={104} width={34} height={16} rx={4} fill={PALETTE.world.deep} />
+              <rect x={-9} y={128} width={26} height={14} rx={4} fill={PALETTE.world.deep} />
+              {/* rust pitting: tonal contrast only, never accent */}
+              <circle cx={7} cy={52} r={5} fill={PALETTE.world.surface} />
+              <circle cx={-4} cy={78} r={4} fill={PALETTE.world.surface} />
+              <circle cx={3} cy={96} r={3} fill={PALETTE.world.surface} />
+              <circle cx={-6} cy={118} r={3.5} fill={PALETTE.world.surface} />
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      <Sequence durationInFrames={96} from={696} name="S08-scene">
+        {/* close: chest-up Iyan left-of-center, unlit torch + key ring, bulb behind right */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            <defs>
+              <clipPath id="s08-close">
+                <rect x={0} y={0} width={1080} height={1210} />
+              </clipPath>
+            </defs>
+            <g clipPath="url(#s08-close)">
+              <Character action="idle" x={450} y={430} scale={1.9}>
+                {/* unlit torch, silhouette only, in his right hand */}
+                <rect x={72} y={260} width={22} height={150} rx={8} fill={PALETTE.cast.ink} transform="rotate(18 83 335)" />
+                {/* grandmother's key ring, paper silhouette in his left hand */}
+                <circle cx={-83} cy={240} r={26} fill="none" stroke={PALETTE.cast.paper} strokeWidth={8} />
+              </Character>
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      {/* D7: narrator wavs mounted per shot at the shotlist offset; no music */}
+      <Sequence from={12} durationInFrames={108} name="L01-audio">
+        <Audio src={staticFile("audio/ep01/L01.wav")} />
+      </Sequence>
+      <Sequence from={141} durationInFrames={111} name="L02-audio">
+        <Audio src={staticFile("audio/ep01/L02.wav")} />
+      </Sequence>
+      <Sequence from={282} durationInFrames={66} name="L03-audio">
+        <Audio src={staticFile("audio/ep01/L03.wav")} />
+      </Sequence>
+      <Sequence from={369} durationInFrames={54} name="L04-audio">
+        <Audio src={staticFile("audio/ep01/L04.wav")} />
+      </Sequence>
+      <Sequence from={438} durationInFrames={78} name="L05-audio">
+        <Audio src={staticFile("audio/ep01/L05.wav")} />
+      </Sequence>
+      <Sequence from={528} durationInFrames={102} name="L06-audio">
+        <Audio src={staticFile("audio/ep01/L06.wav")} />
+      </Sequence>
+      <Sequence from={645} durationInFrames={33} name="L07-audio">
+        <Audio src={staticFile("audio/ep01/L07.wav")} />
+      </Sequence>
+      <Sequence from={705} durationInFrames={78} name="L08-audio">
+        <Audio src={staticFile("audio/ep01/L08.wav")} />
+      </Sequence>
+
       <div style={{ position: "absolute", inset: 0, zIndex: 10, pointerEvents: "none" }}>
         <Sequence durationInFrames={108} from={12} name="L01">
           <ShotOverlay line={SHOTS[0].line} />
@@ -170,6 +317,18 @@ export const Ep01: React.FC = () => {
         </Sequence>
         <Sequence durationInFrames={54} from={369} name="L04">
           <ShotOverlay line={SHOTS[3].line} />
+        </Sequence>
+        <Sequence durationInFrames={78} from={438} name="L05">
+          <ShotOverlay line={SHOTS[4].line} />
+        </Sequence>
+        <Sequence durationInFrames={102} from={528} name="L06">
+          <ShotOverlay line={SHOTS[5].line} />
+        </Sequence>
+        <Sequence durationInFrames={33} from={645} name="L07">
+          <ShotOverlay line={SHOTS[6].line} />
+        </Sequence>
+        <Sequence durationInFrames={78} from={705} name="L08">
+          <ShotOverlay line={SHOTS[7].line} />
         </Sequence>
       </div>
       <SafeGuides />
