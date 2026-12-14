@@ -1,12 +1,14 @@
 import React from "react";
 import { AbsoluteFill, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
-import { Subtitle, SafeGuides } from "./Layers";
+import { Set, LightSource, Subtitle, SafeGuides } from "./Layers";
 import { Character } from "./Character";
 import { PALETTE } from "../theme";
 
 const SHOTS = [
   { id: "S01", from: 0, duration: 132, line: "Iyan pulang malam untuk mengambil peninggalan almarhumah neneknya." }, // 5.5 s
-  // Additional shots will be added here
+  { id: "S02", from: 132, duration: 132, line: "Yang bawa sapu menyandarkan sapunya melintang di pintu kamar belakang." }, // 5.5 s
+  { id: "S03", from: 264, duration: 96, line: "Ia tidak tahu arti sapu di pintu itu." }, // 4 s
+  { id: "S04", from: 360, duration: 72, line: "Kamar itu penuh barang warga." }, // 3 s
 ] as const;
 
 export const Ep01: React.FC = () => {
@@ -90,9 +92,84 @@ export const Ep01: React.FC = () => {
         </svg>
       </Sequence>
 
+      <Sequence durationInFrames={132} from={132} name="S02-scene">
+        {/* back_room: shared set + single hanging lamp (z 1 spill, z 3 fixture) */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            {/* yang bawa sapu: places the broom across the doorway, exits left */}
+            <g transform="translate(120 760) scale(0.72)">
+              <Character action="set_down">
+                <g>
+                  <rect x={40} y={180} width={16} height={330} fill={PALETTE.cast.ink} transform="rotate(72 48 345)" />
+                  <rect x={-60} y={480} width={220} height={26} fill={PALETTE.cast.ink} rx={4} />
+                </g>
+              </Character>
+            </g>
+            {/* Iyan enters from the far edge, watching */}
+            <g transform="translate(1010 820) scale(0.75)">
+              <Character action="idle" />
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      <Sequence durationInFrames={96} from={264} name="S03-scene">
+        {/* back_room medium: Iyan lifts the broom aside at the threshold */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            <g transform="translate(430 780) scale(0.95)">
+              <Character action="lift">
+                <g>
+                  <rect x={60} y={120} width={16} height={360} fill={PALETTE.cast.ink} transform="rotate(24 68 300)" />
+                  <rect x={-20} y={460} width={200} height={24} fill={PALETTE.cast.ink} rx={4} />
+                </g>
+              </Character>
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
+      <Sequence durationInFrames={72} from={360} name="S04-scene">
+        {/* back_room wide: Iyan idle near the doorway, no broom prop */}
+        <Set>
+          <LightSource />
+          <svg
+            width={1080}
+            height={1920}
+            viewBox="0 0 1080 1920"
+            style={{ position: "absolute", inset: 0, zIndex: 2 }}
+          >
+            <g transform="translate(360 820) scale(0.88)">
+              <Character action="idle" />
+            </g>
+          </svg>
+        </Set>
+      </Sequence>
+
       <div style={{ position: "absolute", inset: 0, zIndex: 10, pointerEvents: "none" }}>
         <Sequence durationInFrames={108} from={12} name="L01">
           <ShotOverlay line={SHOTS[0].line} />
+        </Sequence>
+        <Sequence durationInFrames={111} from={141} name="L02">
+          <ShotOverlay line={SHOTS[1].line} />
+        </Sequence>
+        <Sequence durationInFrames={66} from={282} name="L03">
+          <ShotOverlay line={SHOTS[2].line} />
+        </Sequence>
+        <Sequence durationInFrames={54} from={369} name="L04">
+          <ShotOverlay line={SHOTS[3].line} />
         </Sequence>
       </div>
       <SafeGuides />
