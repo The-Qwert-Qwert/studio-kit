@@ -12,7 +12,7 @@
     "studio": "npm --prefix scaffold run studio",
     "typecheck": "npm --prefix scaffold run typecheck",
     "verify": "npm run check-env && npm run check-names && npm run check-script && npm run check-shotlist && npm run typecheck",
-    "check-shotlist": "python3 tools/check-shotlist.py projects/_template/shotlist.json --allow-unsigned",
+    "check-shotlist": "python3 tools/check-shotlist.py projects/_template/shotlist.json --allow-unsigned && python3 tools/check-shotlist.py projects/ep01/shotlist.json --script projects/ep01/script.json --manifest projects/ep01/audio/manifest.json",
     "render:gpu": "npm --prefix scaffold run render:gpu",
     "render:sw": "npm --prefix scaffold run render:sw",
     "gpu:check": "npm --prefix scaffold run gpu:check",
